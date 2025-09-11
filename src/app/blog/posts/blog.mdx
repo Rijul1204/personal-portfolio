@@ -1,71 +1,32 @@
 ---
-title: "Create, edit and delete blog posts"
-summary: "Create, edit and delete posts in the blog section of your Magic Portfolio."
-publishedAt: "2025-03-17"
-tag: "Magic Portfolio"
+title: "Company Philosophy and Principles"
+summary: "We work with clarity, empathy, and care, take ownership of our mission, think strategically, and build with strong, evolving processes."
+publishedAt: "2025-09-11"
+tag: "Glace IT"
 ---
 
-## Manage posts
+At the heart of [Glace IT](https://glaceit.ca) is a belief that how we work matters just as much as what we build. Our philosophy is rooted in a few core principles that shape our culture, guide our decisions, and drive our long-term success.
 
-You can create, edit and delete posts by adding, modifying or removing `*.mdx` files in the `src/app/blog/posts` directory.
+## Clarity
 
-## Frontmatter
+We believe in clear communication, transparent goals, and shared understanding. We keep things simple and ensure everyone knows the why, what, and how, removing confusion and enabling faster, smarter action.
 
-The frontmatter is used to set the post's metadata: title, description, image, and tags. It's used in the post's page and in meta- and open graph tags.
+## Empathy
 
-<CodeBlock
-    marginBottom="16"
-    codes={[
-      {
-        code:
-`---
-title: "Arriving to a new milestone in my career"
-publishedAt: "2024-04-08"
-image: "/images/gallery/img-02.jpg"
-summary: "Every career is a journey, filled with challenges, growth, and those significant moments that mark a shift in our path."
-tag: "Journal"
----`,
-        language: "tsx",
-        label: "src/app/blog/posts/post-1.mdx"
-      }
-    ]}
-/>
+We put ourselves in the shoes of our customers, partners, and teammates. By understanding their perspectives, challenges, and needs, we build stronger relationships and more meaningful solutions.
 
-## MDX syntax
+## Care for What We Do
 
-You can use MDX to write the content of your posts. It helps you write rich and dynamic content with minimal code. Some MDX elements will be automatically transformed to Once UI components to integrate better in the design and add additional functionality.
+We take pride in our work, treating every task as an opportunity to deliver quality and value. Attention to detail, craftsmanship, and a genuine passion for excellence define how we show up every day.
 
-## Custom components
+## Ownership
 
-You can use custom components in MDX files, but you need to import them first in the `src/components/mdx.tsx` file.
+We act like owners. We take responsibility for outcomes, follow through on commitments, and don't shy away from hard problems. When we see something that needs to be done, we step up and make it happen.
 
-<CodeBlock
-    marginBottom="16"
-    highlight="11-12"
-    codes={[
-      {
-        code:
-`const components = {
-    p: createParagraph as any,
-    h1: createHeading(1) as any,
-    h2: createHeading(2) as any,
-    h3: createHeading(3) as any,
-    h4: createHeading(4) as any,
-    h5: createHeading(5) as any,
-    h6: createHeading(6) as any,
-    img: createImage as any,
-    a: CustomLink as any,
-    Table,
-    CodeBlock,
-};`,
-        language: "tsx",
-        label: "src/components/mdx.tsx"
-      }
-    ]}
-/>
+## Strategic
 
-As you can see, the `Table` and `CodeBlock` components are already imported and available for use. You can add more by simply importing them to this file and passing them to the `components` object.
+We always align our work with the bigger picture. By thinking strategically, we focus our energy on what truly matters—advancing our mission, delivering long-term impact, and staying ahead in a changing world.
 
-## Hot reload
+## Processic (Process-Driven)
 
-Hot reload of MDX files is currently not supported, but we're working on it.
+We believe great outcomes rely on great processes. We build scalable, repeatable systems that reduce guesswork and empower creativity. By continuously refining how we work, we become more efficient and more adaptable.
