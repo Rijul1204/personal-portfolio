@@ -10,7 +10,7 @@ export const site = {
   headline: "Jack of all trades, master of one: getting things done.",
   /** For Google and for shared links. */
   description:
-    "Senior Software Engineer & Startup Founder. Delivering scalable cloud solutions for global enterprises and startups.",
+    "Senior Software Engineer at Samsung and co-founder of GlaceIt in Vancouver, before at Amazon and PayPal. Writes about AI agents and software.",
   summary: "Over 10 years of scalable cloud systems, for global companies and startups.",
   place: "Vancouver, Canada. English and Bengali.",
   links: [
@@ -31,6 +31,10 @@ export interface Step {
   title: string;
   text: string;
   shape: ShapeName;
+  /** A great moment: golden, with a large picture on a phone. */
+  golden?: boolean;
+  /** The small picture on a phone, when it is not the shape. */
+  picture?: PictureName;
   /** What was done there. It opens with a tap. */
   work?: Item[];
 }
@@ -44,9 +48,11 @@ export const story: Step[] = [
   },
   {
     time: "2014",
-    title: "Became champion, two times",
-    text: "National IUT ICT Fest and Quazi Azher Ali International Programming Contest.",
+    title: "Champion of the whole country",
+    text: "First place in the National IUT ICT Fest Programming Contest, and in the Quazi Azher Ali International Programming Contest.",
     shape: "trophy",
+    golden: true,
+    picture: "firstCup",
   },
   {
     time: "Mar 2015",
@@ -91,7 +97,7 @@ export const story: Step[] = [
     ],
   },
   {
-    time: "Then",
+    time: "2020",
     title: "Moved to Canada",
     text: "A new home in Vancouver.",
     shape: "globe",
@@ -139,7 +145,7 @@ export const story: Step[] = [
   {
     time: "Jun 2024",
     title: "Joined Samsung",
-    text: "Senior Software Engineer. SRCA Outstanding Contributor Award in the same year.",
+    text: "Senior Software Engineer.",
     shape: "sync",
     work: [
       {
@@ -157,9 +163,25 @@ export const story: Step[] = [
     ],
   },
   {
+    time: "2024",
+    title: "Won the SRCA Outstanding Contributor Award",
+    text: "The only one from my team at Samsung.",
+    shape: "trophy",
+    golden: true,
+    picture: "medal",
+  },
+  {
+    time: "2026",
+    title: "Won the AX Award",
+    text: "AI Experience Transformation Award, at Samsung.",
+    shape: "trophy",
+    golden: true,
+    picture: "laurel",
+  },
+  {
     time: "Today",
-    title: "Building my own company",
-    text: "Co-founder of GlaceIt.",
+    title: "Samsung, and my own company",
+    text: "Senior Software Engineer at Samsung, and co-founder of GlaceIt.",
     shape: "crystal",
   },
 ];
@@ -172,28 +194,40 @@ export interface Award {
   text: string;
   /** Shown when there is no photo. */
   picture: PictureName;
+  /** A prize, and not only a place or a paper. */
+  isAward?: boolean;
   /** A path in /public, for example "/images/awards/iut.jpg". */
   photo?: string;
 }
 
 export const awards: Award[] = [
   {
-    title: "Champion",
+    title: "Champion of the whole country",
     where: "National IUT ICT Fest Programming Contest, 2014",
     text: "Team DU Avengers",
-    picture: "cup",
+    picture: "firstCup",
+    isAward: true,
   },
   {
     title: "Champion",
     where: "Quazi Azher Ali International Programming Contest, 2014",
     text: "Team Avengers",
     picture: "starCup",
+    isAward: true,
   },
   {
     title: "SRCA Outstanding Contributor Award",
     where: "Samsung, 2024",
     text: "The only one from my team",
     picture: "medal",
+    isAward: true,
+  },
+  {
+    title: "AX Award",
+    where: "Samsung, 2026",
+    text: "AI Experience Transformation Award",
+    picture: "laurel",
+    isAward: true,
   },
   {
     title: "Supercon Tokyo",

@@ -6,7 +6,7 @@ import { type ShapeName, shapes } from "./shapes";
 
 export type PictureName = DrawingName | ShapeName;
 
-const GOLDEN: PictureName[] = ["cup", "starCup", "medal", "trophy"];
+const GOLDEN: PictureName[] = ["firstCup", "starCup", "medal", "laurel", "trophy"];
 
 /** A small still picture made of points of light. */
 export function LightPicture({ name }: { name: PictureName }) {
@@ -48,11 +48,11 @@ function paint(canvas: HTMLCanvasElement, name: PictureName) {
   ctx.globalCompositeOperation = "lighter";
   const next = name in drawings ? flat(name as DrawingName, w, h) : solid(name as ShapeName, w, h);
   const golden = GOLDEN.includes(name);
-  const count = Math.min(5200, 1500 + w * h * 0.045);
+  const count = Math.min(9000, 1500 + w * h * (golden ? 0.09 : 0.045));
   for (let i = 0; i < count; i++) {
     const [x, y] = next();
     const light = 0.35 + Math.random() * 0.65;
-    ctx.fillStyle = golden && Math.random() < 0.5 ? `rgba(255,222,150,${light})` : `rgba(150,236,255,${light})`;
+    ctx.fillStyle = golden && Math.random() < 0.75 ? `rgba(255,222,150,${light})` : `rgba(150,236,255,${light})`;
     ctx.beginPath();
     ctx.arc(x, y, 0.4 + Math.random() * 0.7, 0, 7);
     ctx.fill();

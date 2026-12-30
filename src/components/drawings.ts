@@ -32,6 +32,15 @@ const cup: Draw = (c) => {
   c.fillRect(68, 125, 64, 9);
 };
 
+/** The cup of the first place. */
+const firstCup: Draw = (c) => {
+  cup(c);
+  c.globalCompositeOperation = "destination-out";
+  c.font = "900 44px sans-serif";
+  c.textAlign = "center";
+  c.fillText("1", 100, 73);
+};
+
 const starCup: Draw = (c) => {
   cup(c);
   c.globalCompositeOperation = "destination-out";
@@ -49,6 +58,20 @@ const medal: Draw = (c) => {
   c.arc(100, 98, 34, 0, 7);
   c.stroke();
   star(c, 100, 98, 9, 21);
+};
+
+/** A star between two branches of laurel. */
+const laurel: Draw = (c) => {
+  star(c, 100, 68, 13, 32);
+  for (const side of [-1, 1])
+    for (let i = 0; i < 8; i++) {
+      const a = PI / 2 + side * (0.28 + i * 0.3);
+      for (const [r, turn] of [[52, 0.75], [64, -0.55]]) {
+        c.beginPath();
+        c.ellipse(100 + cos(a) * r, 74 + sin(a) * r, 10.5, 4.2, a + side * (PI / 2 + turn), 0, 7);
+        c.fill();
+      }
+    }
 };
 
 /** A graph where each point has the same number of lines: the task of Supercon 2016. */
@@ -102,5 +125,5 @@ const paper: Draw = (c) => {
   for (let i = 0; i < 8; i++) c.fillRect(70, 48 + i * 10, i % 4 === 3 ? 36 : 60, 3.5);
 };
 
-export const drawings = { cup, starCup, medal, graph, ranks, code, paper };
+export const drawings = { firstCup, starCup, medal, laurel, graph, ranks, code, paper };
 export type DrawingName = keyof typeof drawings;
