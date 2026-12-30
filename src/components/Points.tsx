@@ -61,7 +61,7 @@ export function Points() {
     let stop: (() => void) | undefined;
     let gone = false;
     const font = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim();
-    document.fonts.load(`900 100px ${font}`).finally(() => {
+    document.fonts.load(`700 100px ${font}`).finally(() => {
       if (gone) return;
       try {
         stop = start(canvas, font);

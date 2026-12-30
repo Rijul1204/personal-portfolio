@@ -64,15 +64,17 @@ h2,
 .role,
 .headline {
   font-family: var(--font-display);
-  font-stretch: 122%;
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.06;
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(30px, 3.5vw, 50px);
+  font-size: clamp(32px, 3.5vw, 48px);
   color: #fff;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
 }
 .role {
   font-size: clamp(24px, 2.7vw, 38px);
@@ -81,10 +83,11 @@ h2 {
 .headline {
   font-size: 18px;
   font-weight: 500;
-  font-stretch: 105%;
   line-height: 1.4;
   margin-top: 14px;
-  color: #c6f4f5;
+  color: #dffafa;
+  font: 400 18.5px/1.45 var(--font-text);
+  letter-spacing: 0;
 }
 h3 {
   font-size: 20px;
@@ -92,7 +95,8 @@ h3 {
 }
 p {
   margin-top: 14px;
-  color: #dff6fa;
+  color: #e6f9fc;
+  text-wrap: pretty;
 }
 .quiet {
   color: #8ff5dc;
@@ -280,6 +284,27 @@ summary:focus-visible {
   height: 100%;
   pointer-events: none;
 }
+.role {
+  font-weight: 500;
+  font-size: clamp(24px, 2.5vw, 34px);
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+}
+.quiet {
+  color: #9df7e2;
+}
+.buttons a {
+  border-radius: 5px;
+  font-weight: 600;
+}
+.top nav a {
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.glass {
+  border-radius: 10px;
+}
 @media (max-width: 900px) {
   .top {
     inset: 10px 10px auto;
@@ -339,9 +364,8 @@ h3 a {
   padding: 48px 20px 96px;
 }
 .article h1 {
-  font: 800 clamp(30px, 4.4vw, 52px)/1.08 var(--font-display);
-  font-stretch: 120%;
-  letter-spacing: -0.015em;
+  font: 600 clamp(30px, 4.2vw, 50px)/1.14 var(--font-display);
+  letter-spacing: -0.045em;
   margin-top: 28px;
   color: #fff;
   text-wrap: balance;
@@ -409,7 +433,8 @@ h3 a {
 .story li {
   position: relative;
   padding: 0 0 17vh 34px;
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.5;
 }
 .story li:last-child {
   padding-bottom: 0;
@@ -421,7 +446,7 @@ h3 a {
   top: 7px;
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: #bff6ff;
   box-shadow: 0 0 14px 3px #7fe9ff88;
 }
@@ -442,10 +467,6 @@ h3 a {
 }
 .story h3,
 .cards h3 {
-  font: 750 24px/1.15 var(--font-display);
-  font-stretch: 114%;
-  color: #fff;
-  margin-top: 6px;
   text-wrap: balance;
 }
 .story p {
@@ -471,7 +492,7 @@ h3 a {
 }
 .story details p {
   margin-bottom: 14px;
-  font-size: 15px;
+  font-size: 17px;
 }
 .story .golden h3 {
   font-size: 30px;
@@ -525,6 +546,8 @@ h3 a {
 }
 .cards .picture {
   height: 220px;
+  border-radius: 0;
+  border-bottom: 1px dashed #9feaff52;
 }
 .cards li:nth-child(-n + 4) .picture,
 .story .golden .picture {
@@ -546,12 +569,62 @@ h3 a {
 }
 .cards .quiet {
   margin-top: 4px;
-  font-size: 14px;
+  font-size: 17px;
+}
+.story::before {
+  width: 0;
+  background: none;
+  border-left: 1.5px dashed #9feaff80;
+}
+.time {
+  font: 500 16.5px/1.5 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #9df7e2;
+}
+.story h3 {
+  font: 600 21px/1.25 var(--font-display);
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-top: 6px;
+}
+.cards h3 {
+  font: 600 19.5px/1.25 var(--font-display);
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.story .golden h3 {
+  font-size: 28px;
+  line-height: 1.18;
+  letter-spacing: -0.05em;
+}
+.story h4 {
+  font-size: 17.5px;
+}
+.story summary {
+  font-weight: 500;
+}
+.picture {
+  border-radius: 5px;
+}
+.cards li {
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--edge) 84%, transparent);
+  box-shadow: inset 0 0 0 1px #9feaff52;
+}
+.cards li:nth-child(-n + 4) {
+  box-shadow: inset 0 0 0 1px #ffdf9a80;
+}
+.cards li:nth-child(-n + 4) .picture {
+  border-bottom-color: #ffdf9a80;
+}
+.cards p {
+  font-size: 17px;
+  line-height: 1.42;
 }
 @media (max-width: 900px) {
   .top nav a {
     padding: 0 5px;
-    font-size: clamp(13px, 3.6vw, 15.5px);
+    font-size: clamp(13.5px, 3.75vw, 16px);
   }
   .top nav a:first-child {
     flex-basis: 42px;
@@ -580,6 +653,7 @@ h3 a {
   .story h3 {
     font-size: 19px;
     margin-top: 0;
+    overflow-wrap: break-word;
   }
   .story .golden > * {
     grid-column: 1 / -1;
@@ -587,7 +661,7 @@ h3 a {
   .story .golden .picture {
     height: 220px;
     margin-bottom: 6px;
-    border-radius: 24px;
+    border-radius: 5px;
     box-shadow: inset 0 0 0 1px #ffe2a066, 0 0 40px #ffc24a26;
   }
   .story .golden h3 {
@@ -605,6 +679,20 @@ h3 a {
     --edge-space: 20px;
     margin-top: 22px;
     scrollbar-width: none;
+  }
+  .story .golden h3 {
+    font-size: 25px;
+  }
+  .story .picture {
+    border-radius: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .top nav a {
+    padding: 0 3px;
+  }
+  .top nav a:first-child {
+    flex: 0 0 36px;
   }
 }
 .entry {

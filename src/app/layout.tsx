@@ -1,11 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
-const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" });
+const display = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
+const text = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-text" });
 
 const { description } = site;
 const images = [{ url: "/images/og/site.jpg", width: 1200, height: 630, alt: site.name }];

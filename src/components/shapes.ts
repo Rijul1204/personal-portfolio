@@ -383,10 +383,9 @@ export function words(rows: string[], width: number, font: string): Sampler {
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
   ctx.textBaseline = "middle";
   ctx.textAlign = "center";
-  if ("fontStretch" in ctx) ctx.fontStretch = "expanded";
-  ctx.font = `900 230px ${font}`;
+  ctx.font = `700 230px ${font}`;
   const size = 230 * min(1, ...rows.map((row) => 1080 / ctx.measureText(row).width));
-  ctx.font = `900 ${size}px ${font}`;
+  ctx.font = `700 ${size}px ${font}`;
   rows.forEach((row, i) => ctx.fillText(row, W / 2, H / 2 + (i - (rows.length - 1) / 2) * size * 0.98));
   const { data } = ctx.getImageData(0, 0, W, H);
   const inside: [number, number][] = [];
