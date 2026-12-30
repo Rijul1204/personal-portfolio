@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Header, type MenuItem } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { LightPicture } from "@/components/LightPicture";
 import { Points } from "@/components/Points";
 import { Snow } from "@/components/Snow";
 import type { ShapeName } from "@/components/shapes";
-import { awards, channel, comingPosts, ideas, projects, site, skills, story, university } from "@/content";
+import { awards, channel, comingPosts, ideas, projects, site, skills, story } from "@/content";
+import { person } from "@/person";
 import { readPosts } from "@/posts";
 
 /** One word can stand for several chapters: About holds the story with all jobs and the skills, Media holds YouTube, the blog and the ideas. */
@@ -34,21 +37,15 @@ function Chapter({ shape, spin = "swing", id, children }: ChapterProps) {
   );
 }
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  image: `${site.url}/images/avatar.jpeg`,
-  jobTitle: site.role,
-  alumniOf: university,
-  sameAs: [...site.links.filter((l) => l.href.startsWith("https")).map((l) => l.href), channel.href],
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
 };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <JsonLd data={{ "@type": "WebSite", name: site.name, url: site.url }} />
+      <JsonLd data={{ "@type": "ProfilePage", url: site.url, mainEntity: person }} />
       <Points />
       <Snow />
       <Header items={menu} />
@@ -64,9 +61,9 @@ export default function Home() {
           <p className="quiet">{site.place}</p>
           <ol className="story">
             {story.map((step) => (
-              <li key={step.title} data-shape={step.shape} data-spin={TURNING.includes(step.shape) ? "turn" : "swing"}>
+              <li key={step.title} className={step.golden ? "golden" : undefined} data-shape={step.shape} data-spin={TURNING.includes(step.shape) ? "turn" : "swing"}>
                 <span className="time">{step.time}</span>
-                <div className="picture"><LightPicture name={step.shape} /></div>
+                <div className="picture"><LightPicture name={step.picture ?? step.shape} /></div>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
@@ -104,7 +101,7 @@ export default function Home() {
                 </div>
                 <h3>{award.title}</h3>
                 <p>{award.where}</p>
-                <p className="quiet">{award.text}</p>
+                {award.text && <p className="quiet">{award.text}</p>}
               </li>
             ))}
           </ul>
@@ -145,6 +142,7 @@ export default function Home() {
               <p className="quiet">Coming soon</p>
             </div>
           ))}
+          <p><a href="/blog">All posts</a></p>
         </Chapter>
         {ideas.length > 0 && (
           <Chapter shape="bulb" spin="turn" id="ideas">

@@ -7,12 +7,17 @@ export interface Post {
   title: string;
   summary: string;
   date: string;
+  /** The day of the last real change, when there was one. */
+  updated?: string;
   image?: string;
   link?: string;
   body: string;
 }
 
 export type PostKind = "blog" | "projects";
+
+export const longDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-CA", { dateStyle: "long", timeZone: "UTC" });
 
 /** Reads content/blog or content/projects, the newest first. */
 export function readPosts(kind: PostKind): Post[] {
@@ -27,6 +32,7 @@ export function readPosts(kind: PostKind): Post[] {
         title: String(data.title),
         summary: String(data.summary),
         date: String(data.publishedAt),
+        updated: data.updatedAt && String(data.updatedAt),
         image: data.images?.[0],
         link: data.link,
         body: content,
