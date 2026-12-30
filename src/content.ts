@@ -12,7 +12,7 @@ export const site = {
   description:
     "Senior Software Engineer at Samsung and co-founder of GlaceIt in Vancouver, before at Amazon and PayPal. Writes about AI agents and software.",
   summary: "Over 10 years of scalable cloud systems, for global companies and startups.",
-  place: "Vancouver, Canada. English and Bengali.",
+  place: "Vancouver, Canada",
   links: [
     { label: "Email", href: "mailto:rashedulhasanrijul@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rashedul-hasan-rijul-4335a170/" },
