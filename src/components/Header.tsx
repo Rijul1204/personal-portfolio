@@ -1,172 +1,68 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { site } from "@/content";
 
-import { Fade, Flex, Line, ToggleButton } from "@once-ui-system/core";
+export interface MenuItem {
+  id: string;
+  label: string;
+}
 
-import { routes, display, person, about, blog, work, gallery } from "@/resources";
-import { ThemeToggle } from "./ThemeToggle";
-import styles from "./Header.module.scss";
-
-type TimeDisplayProps = {
-  timeZone: string;
-  locale?: string; // Optionally allow locale, defaulting to 'en-GB'
-};
-
-const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
-  const [currentTime, setCurrentTime] = useState("");
+/** The menu of the home page. It marks the chapter that is on the screen. */
+export function Header({ items }: { items: MenuItem[] }) {
+  const [here, setHere] = useState("");
+  const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      };
-      const timeString = new Intl.DateTimeFormat(locale, options).format(now);
-      setCurrentTime(timeString);
+    const find = () => {
+      const y = scrollY + innerHeight * 0.6;
+      const passed = items.filter(({ id }) => (document.getElementById(id)?.offsetTop ?? Infinity) <= y);
+      setHere(passed.at(-1)?.id ?? "");
     };
+    find();
+    addEventListener("scroll", find, { passive: true });
+    // A link from another page, for example /#blog, must show the text of the chapter and not only its start.
+    const id = location.hash.slice(1);
+    if (items.some((item) => item.id === id)) requestAnimationFrame(() => goTo(id));
+    return () => removeEventListener("scroll", find);
+  }, [items]);
 
-    updateTime();
-    const intervalId = setInterval(updateTime, 1000);
-
-    return () => clearInterval(intervalId);
-  }, [timeZone, locale]);
-
-  return <>{currentTime}</>;
-};
-
-export default TimeDisplay;
-
-export const Header = () => {
-  const pathname = usePathname() ?? "";
+  useEffect(() => {
+    const link = nav.current?.querySelector<HTMLElement>("[aria-current]");
+    if (link && nav.current) nav.current.scrollTo({ left: link.offsetLeft - 90 });
+  }, [here]);
 
   return (
-    <>
-      <Fade hide="s" fillWidth position="fixed" height="80" zIndex={9} />
-      <Fade show="s" fillWidth position="fixed" bottom="0" to="top" height="80" zIndex={9} />
-      <Flex
-        fitHeight
-        position="unset"
-        className={styles.position}
-        as="header"
-        zIndex={9}
-        fillWidth
-        padding="8"
-        horizontal="center"
-        data-border="rounded"
-      >
-        <Flex paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
-          {display.location && <Flex hide="s">{person.location}</Flex>}
-        </Flex>
-        <Flex fillWidth horizontal="center">
-          <Flex
-            background="page"
-            border="neutral-alpha-weak"
-            radius="m-4"
-            shadow="l"
-            padding="4"
-            horizontal="center"
-            zIndex={1}
+    <header className="top">
+      <Link href="/" onClick={() => scrollTo({ top: 0 })}>{site.name}</Link>
+      <nav aria-label="Main" ref={nav}>
+        {items.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={here === id ? "true" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              history.replaceState(null, "", `#${id}`);
+              goTo(id);
+            }}
           >
-            <Flex gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
-              {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
-              )}
-              <Line background="neutral-alpha-medium" vert maxHeight="24" />
-              {routes["/about"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="person"
-                    href="/about"
-                    label={about.label}
-                    selected={pathname === "/about"}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="person"
-                    href="/about"
-                    selected={pathname === "/about"}
-                  />
-                </>
-              )}
-              {routes["/work"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="grid"
-                    href="/work"
-                    label={work.label}
-                    selected={pathname.startsWith("/work")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="grid"
-                    href="/work"
-                    selected={pathname.startsWith("/work")}
-                  />
-                </>
-              )}
-              {routes["/blog"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="book"
-                    href="/blog"
-                    label={blog.label}
-                    selected={pathname.startsWith("/blog")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="book"
-                    href="/blog"
-                    selected={pathname.startsWith("/blog")}
-                  />
-                </>
-              )}
-              {routes["/gallery"] && (
-                <>
-                  <ToggleButton
-                    className="s-flex-hide"
-                    prefixIcon="gallery"
-                    href="/gallery"
-                    label={gallery.label}
-                    selected={pathname.startsWith("/gallery")}
-                  />
-                  <ToggleButton
-                    className="s-flex-show"
-                    prefixIcon="gallery"
-                    href="/gallery"
-                    selected={pathname.startsWith("/gallery")}
-                  />
-                </>
-              )}
-              {display.themeSwitcher && (
-                <>
-                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
-                  <ThemeToggle />
-                </>
-              )}
-            </Flex>
-          </Flex>
-        </Flex>
-        <Flex fillWidth horizontal="end" vertical="center">
-          <Flex
-            paddingRight="12"
-            horizontal="end"
-            vertical="center"
-            textVariant="body-default-s"
-            gap="20"
-          >
-            <Flex hide="s">{display.time && <TimeDisplay timeZone={person.location} />}</Flex>
-          </Flex>
-        </Flex>
-      </Flex>
-    </>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
   );
-};
+}
+
+function goTo(id: string) {
+  const chapter = document.getElementById(id);
+  const text = chapter?.firstElementChild as HTMLElement | null;
+  if (!chapter || !text) return;
+  const top = text.getBoundingClientRect().top + scrollY;
+  const phone = innerWidth <= 800;
+  const fits = text.offsetHeight < innerHeight - 150;
+  scrollTo({ top: phone ? chapter.offsetTop : fits ? top - (innerHeight - text.offsetHeight) / 2 : top - 90 });
+  text.focus({ preventScroll: true });
+}

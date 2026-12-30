@@ -1,0 +1,14 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  // The pages of the old site are chapters of the home page now.
+  redirects: async () => [
+    { source: "/about", destination: "/#about", permanent: false },
+    { source: "/work", destination: "/#projects", permanent: false },
+    { source: "/blog", destination: "/#blog", permanent: false },
+    { source: "/gallery", destination: "/", permanent: false },
+    { source: "/api/rss", destination: "/rss.xml", permanent: true },
+  ],
+};
+
+export default nextConfig;
