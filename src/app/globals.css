@@ -830,3 +830,11 @@ text.agency {
     font-size: 23px;
   }
 }
+@media (max-width: 900px) {
+  .top {
+    transition: translate 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .top[data-away]:not(:focus-within) {
+    translate: 0 -96px;
+  }
+}

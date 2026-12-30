@@ -26,6 +26,29 @@ export function Header({ page }: { page?: string }) {
 
   useEffect(() => addLens(nav.current!), []);
 
+  // On a phone the menu leaves while the reader moves down the page, and comes back with the first move up.
+  useEffect(() => {
+    const top = nav.current!.parentElement!;
+    let last = scrollY;
+    let stay = 0;
+    const move = () => {
+      const by = scrollY - last;
+      if (Math.abs(by) < 8) return;
+      last = scrollY;
+      top.toggleAttribute("data-away", by > 0 && scrollY > 120 && performance.now() > stay);
+    };
+    // After a tap in the menu the page moves by itself: then the menu stays.
+    const tap = () => {
+      stay = performance.now() + 1200;
+    };
+    addEventListener("scroll", move, { passive: true });
+    top.addEventListener("click", tap);
+    return () => {
+      removeEventListener("scroll", move);
+      top.removeEventListener("click", tap);
+    };
+  }, []);
+
   return (
     <header className="top">
       <nav aria-label="Main" className="glass" data-snow ref={nav}>
