@@ -7,11 +7,11 @@ import { readPosts } from "@/posts";
 
 const menu: MenuItem[] = [
   { id: "about", label: "About" },
-  { id: "resume", label: "Resume" },
+  { id: "resume", label: "Resume", phone: null },
   { id: "projects", label: "Projects" },
-  { id: "youtube", label: "YouTube" },
-  { id: "blog", label: "Blog" },
-  ...(ideas.length > 0 ? [{ id: "ideas", label: "Ideas" }] : []),
+  { id: "youtube", label: "YouTube", phone: "Media" },
+  { id: "blog", label: "Blog", phone: null },
+  ...(ideas.length > 0 ? [{ id: "ideas", label: "Ideas", phone: null }] : []),
   { id: "contact", label: "Contact" },
 ];
 

@@ -6,7 +6,10 @@ export const site = {
   url: "https://www.rashedulhasanrijul.com",
   name: "Rashedul Hasan Rijul",
   role: "Senior Software Engineer & Startup Founder",
-  headline: "Delivering scalable cloud solutions for global enterprises and startups",
+  headline: "Jack of all trades, master of one: getting things done.",
+  /** For Google and for shared links. */
+  description:
+    "Senior Software Engineer & Startup Founder. Delivering scalable cloud solutions for global enterprises and startups.",
   summary: "Senior Software Engineer & Startup Founder with over 10 years of experience delivering scalable cloud solutions for global enterprises and startups, including Amazon, PayPal, and Samsung. Proven expertise in distributed systems, microservices, and cloud-native architectures across AWS and GCP. A national champion in algorithmic programming, recognized for strong leadership, mentoring, and driving high-impact product launches adopted by paying customers.",
   place: "Vancouver, Canada. English and Bengali.",
   links: [

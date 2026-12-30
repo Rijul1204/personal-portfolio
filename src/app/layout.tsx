@@ -7,7 +7,7 @@ import "./globals.css";
 const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
 const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" });
 
-const description = `${site.role}. ${site.headline}.`;
+const { description } = site;
 const images = [{ url: "/images/og/site.jpg", width: 1200, height: 630, alt: site.name }];
 
 export const metadata: Metadata = {
