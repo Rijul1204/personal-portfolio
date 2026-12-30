@@ -1,19 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { menu as items } from "@/menu";
 import { addLens } from "./lens";
 
-export interface MenuItem {
-  id: string;
-  label: string;
-}
-
-/** The menu of the home page, the same on each screen. It marks the part that is on the screen. */
-export function Header({ items }: { items: MenuItem[] }) {
-  const [here, setHere] = useState("home");
+/** The menu, the same on each page and screen. On the home page it marks the part on the screen, on another page the part in `page`. */
+export function Header({ page }: { page?: string }) {
+  const [here, setHere] = useState(page ?? "home");
   const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (page) return;
     const find = () => {
       const y = scrollY + innerHeight * 0.6;
       const passed = items.filter(({ id }) => (document.getElementById(id)?.offsetTop ?? Infinity) <= y);
@@ -25,7 +22,7 @@ export function Header({ items }: { items: MenuItem[] }) {
     const id = location.hash.slice(1);
     if (items.some((item) => item.id === id)) requestAnimationFrame(() => goTo(id));
     return () => removeEventListener("scroll", find);
-  }, [items]);
+  }, [page]);
 
   useEffect(() => addLens(nav.current!), []);
 
@@ -37,6 +34,7 @@ export function Header({ items }: { items: MenuItem[] }) {
           aria-label="Home"
           aria-current={here === "home" ? "true" : undefined}
           onClick={(e) => {
+            if (page) return;
             e.preventDefault();
             history.replaceState(null, "", "/");
             scrollTo({ top: 0 });
@@ -47,9 +45,10 @@ export function Header({ items }: { items: MenuItem[] }) {
         {items.map(({ id, label }) => (
           <a
             key={id}
-            href={`#${id}`}
+            href={`/#${id}`}
             aria-current={here === id ? "true" : undefined}
             onClick={(e) => {
+              if (page) return;
               e.preventDefault();
               history.replaceState(null, "", `#${id}`);
               goTo(id);
