@@ -1,3 +1,4 @@
+import type { PictureName } from "./components/LightPicture";
 import type { ShapeName } from "./components/shapes";
 
 /** All text of the site. Change a text here, and the page changes. */
@@ -10,7 +11,7 @@ export const site = {
   /** For Google and for shared links. */
   description:
     "Senior Software Engineer & Startup Founder. Delivering scalable cloud solutions for global enterprises and startups.",
-  summary: "Senior Software Engineer & Startup Founder with over 10 years of experience delivering scalable cloud solutions for global enterprises and startups, including Amazon, PayPal, and Samsung. Proven expertise in distributed systems, microservices, and cloud-native architectures across AWS and GCP. A national champion in algorithmic programming, recognized for strong leadership, mentoring, and driving high-impact product launches adopted by paying customers.",
+  summary: "Over 10 years of scalable cloud systems, for global companies and startups.",
   place: "Vancouver, Canada. English and Bengali.",
   links: [
     { label: "Email", href: "mailto:rashedulhasanrijul@gmail.com" },
@@ -24,64 +25,83 @@ export interface Item {
   text: string;
 }
 
-export interface Job {
-  company: string;
+/** One step of the story in About, the oldest first. */
+export interface Step {
   time: string;
-  role: string;
+  title: string;
+  text: string;
   shape: ShapeName;
-  points: Item[];
+  /** What was done there. It opens with a tap. */
+  work?: Item[];
 }
 
-export const jobs: Job[] = [
+export const story: Step[] = [
   {
-    company: "GlaceIt",
-    time: "",
-    role: "Co-founder",
-    shape: "crystal",
-    points: []
+    time: "2014",
+    title: "Graduated from the University of Dhaka",
+    text: "Bachelor of Science in Computer Science (GPA: 3.60/4.00).",
+    shape: "book",
   },
   {
-    company: "Samsung Electronics",
-    time: "Jun 2024 - Present",
-    role: "Senior Software Engineer",
-    shape: "sync",
-    points: [
+    time: "2014",
+    title: "Became champion, two times",
+    text: "National IUT ICT Fest and Quazi Azher Ali International Programming Contest.",
+    shape: "trophy",
+  },
+  {
+    time: "Mar 2015",
+    title: "Joined Ashta IT",
+    text: "Software Engineer.",
+    shape: "bowl",
+    work: [
       {
-        title: "Samsung Account B2B Authentication",
-        text: "Designed and deployed a secure, scalable flow-based authentication system for Samsung B2B accounts, improving login success rates and meeting enterprise-grade compliance requirements. Leveraged Spring Boot, AWS Lambda, DynamoDB, and other AWS services to ensure high availability and low latency."
-      },
-      {
-        title: "Zero-ETL DynamoDB & OpenSearch Integration",
-        text: "Implemented a high-performance Zero-ETL pipeline for real-time synchronization between DynamoDB and OpenSearch, enabling advanced search and analytics with sub-second query times. Designed and executed extensive consistency and performance tests to ensure reliability at scale."
-      },
-      {
-        title: "Core Flow Engine for B2B Account Management",
-        text: "Developed a modular core flow engine to streamline Samsung B2B account lifecycle operations, improving system extensibility and reducing integration time for new flows by 30%."
+        title: "Software development",
+        text: "Designed and developed back-end solution for a multi-tenant food ordering application. Technology used in this project are: ASP.NET, Entity Framework."
       }
-    ]
+    ],
   },
   {
-    company: "Schrodinger Journey Labs, Inc. (Bagel)",
-    time: "Jan 2024 - Jun 2024",
-    role: "Founding Software Engineer / Engineering Lead",
-    shape: "bagel",
-    points: [
+    time: "Oct 2015",
+    title: "Joined Works Applications in Singapore",
+    text: "Software Engineer.",
+    shape: "bars",
+    work: [
       {
-        title: "Managed Vector Store Solution",
-        text: "Built and launched a fully managed vector store platform with an intuitive console, REST API, and Python client library, enabling seamless vector data storage and retrieval for AI applications. Utilized Python, FastAPI, and Terraform to provision and manage AWS infrastructure (ELB, ASG, EC2, IAM, S3, DDB, OpenSearch). Authored comprehensive GitBook documentation and independently managed all domains via GoDaddy & Namecheap."
-      },
-      {
-        title: "Team Leadership & Product Delivery",
-        text: "Led a cross-functional team to deliver key features for an AI datasets marketplace, achieving on-time launches and positive user feedback. Actively contributed to codebase while overseeing architecture, conducting technical interviews, and refining product design to align with strategic business goals."
+        title: "Accounting automation",
+        text: "Designed and implemented a core module to provide simplified journal creation process for all accounting services developed by our company. Also implemented a Spark Batch job to process around 2 million application offline within an hour. Main technology used in this projects are: Java, Spring, Cassandra, Apache Spark."
       }
-    ]
+    ],
   },
   {
-    company: "Amazon.com, Inc.",
-    time: "Dec 2020 - Jan 2024",
-    role: "Software Development Engineer",
+    time: "2016",
+    title: "Went to Supercon Tokyo",
+    text: "One of three who represented Works Applications.",
+    shape: "stars",
+  },
+  {
+    time: "May 2018",
+    title: "Joined PayPal",
+    text: "Software Engineer.",
+    shape: "fingerprint",
+    work: [
+      {
+        title: "Compliance Optimization",
+        text: "Enhanced customer identification processes at PayPal, benefiting both customers and agents through the introduction of simplified case management tools and an automated verification system, resulting in a 30% reduction in agent time per case. Leveraged a robust technology stack including Java, Spring Boot, Messaging, Spring Batch, and Oracle, facilitating seamless integration and project lifecycle management."
+      }
+    ],
+  },
+  {
+    time: "Then",
+    title: "Moved to Canada",
+    text: "A new home in Vancouver.",
+    shape: "globe",
+  },
+  {
+    time: "Dec 2020",
+    title: "Joined Amazon",
+    text: "Software Development Engineer.",
     shape: "boxes",
-    points: [
+    work: [
       {
         title: "Cloud-based Reserve System",
         text: "Led the design and development of a cloud-based reserve estimation service using Java, TypeScript, Spring and RESTful web services, NoSQL, utilizing AWS technologies such as SQS, SNS, Step Function, Lambda, API Gateway, DDB, CDK etc. This robust, scalable solution handles large data volumes with high availability and low latency. By automating reserve estimation, it eliminated 96 man-hours per month for the accounting team."
@@ -98,88 +118,107 @@ export const jobs: Job[] = [
         title: "Mentorship and Recruitment Leadership",
         text: "Mentored interns and played a key role in the recruitment process, enhancing the team’s skills and cohesion."
       }
-    ]
+    ],
   },
   {
-    company: "PayPal Pte. Ltd.",
-    time: "May 2018 - Dec 2020",
-    role: "Software Engineer",
-    shape: "fingerprint",
-    points: [
+    time: "Jan 2024",
+    title: "Joined Bagel",
+    text: "Founding Software Engineer / Engineering Lead at Schrodinger Journey Labs.",
+    shape: "bagel",
+    work: [
       {
-        title: "Compliance Optimization",
-        text: "Enhanced customer identification processes at PayPal, benefiting both customers and agents through the introduction of simplified case management tools and an automated verification system, resulting in a 30% reduction in agent time per case. Leveraged a robust technology stack including Java, Spring Boot, Messaging, Spring Batch, and Oracle, facilitating seamless integration and project lifecycle management."
+        title: "Managed Vector Store Solution",
+        text: "Built and launched a fully managed vector store platform with an intuitive console, REST API, and Python client library, enabling seamless vector data storage and retrieval for AI applications. Utilized Python, FastAPI, and Terraform to provision and manage AWS infrastructure (ELB, ASG, EC2, IAM, S3, DDB, OpenSearch). Authored comprehensive GitBook documentation and independently managed all domains via GoDaddy & Namecheap."
+      },
+      {
+        title: "Team Leadership & Product Delivery",
+        text: "Led a cross-functional team to deliver key features for an AI datasets marketplace, achieving on-time launches and positive user feedback. Actively contributed to codebase while overseeing architecture, conducting technical interviews, and refining product design to align with strategic business goals."
       }
-    ]
+    ],
   },
   {
-    company: "Works Applications Singapore",
-    time: "Oct 2015 - May 2018",
-    role: "Software Engineer",
-    shape: "bars",
-    points: [
+    time: "Jun 2024",
+    title: "Joined Samsung",
+    text: "Senior Software Engineer. SRCA Outstanding Contributor Award in the same year.",
+    shape: "sync",
+    work: [
       {
-        title: "Accounting automation",
-        text: "Designed and implemented a core module to provide simplified journal creation process for all accounting services developed by our company. Also implemented a Spark Batch job to process around 2 million application offline within an hour. Main technology used in this projects are: Java, Spring, Cassandra, Apache Spark."
+        title: "Samsung Account B2B Authentication",
+        text: "Designed and deployed a secure, scalable flow-based authentication system for Samsung B2B accounts, improving login success rates and meeting enterprise-grade compliance requirements. Leveraged Spring Boot, AWS Lambda, DynamoDB, and other AWS services to ensure high availability and low latency."
+      },
+      {
+        title: "Zero-ETL DynamoDB & OpenSearch Integration",
+        text: "Implemented a high-performance Zero-ETL pipeline for real-time synchronization between DynamoDB and OpenSearch, enabling advanced search and analytics with sub-second query times. Designed and executed extensive consistency and performance tests to ensure reliability at scale."
+      },
+      {
+        title: "Core Flow Engine for B2B Account Management",
+        text: "Developed a modular core flow engine to streamline Samsung B2B account lifecycle operations, improving system extensibility and reducing integration time for new flows by 30%."
       }
-    ]
+    ],
   },
   {
-    company: "Ashta IT",
-    time: "Mar 2015 - Oct 2015",
-    role: "Software Engineer",
-    shape: "bowl",
-    points: [
-      {
-        title: "Software development",
-        text: "Designed and developed back-end solution for a multi-tenant food ordering application. Technology used in this project are: ASP.NET, Entity Framework."
-      }
-    ]
-  }
+    time: "Today",
+    title: "Building my own company",
+    text: "Co-founder of GlaceIt.",
+    shape: "crystal",
+  },
 ];
 
-export const education: Item = {
-  title: "University Of Dhaka",
-  text: "Bachelor of Science in Computer Science, 2014 (GPA: 3.60/4.00)"
-};
+export const university = "University Of Dhaka";
 
-export const achievements: Item[] = [
+export interface Award {
+  title: string;
+  where: string;
+  text: string;
+  /** Shown when there is no photo. */
+  picture: PictureName;
+  /** A path in /public, for example "/images/awards/iut.jpg". */
+  photo?: string;
+}
+
+export const awards: Award[] = [
   {
-    title: "SRCA Outstanding Contributor Award 2024",
-    text: "Sole recipient from my team at Samsung for exceptional contributions."
+    title: "Champion",
+    where: "National IUT ICT Fest Programming Contest, 2014",
+    text: "Team DU Avengers",
+    picture: "cup",
   },
   {
-    title: "Supercon Tokyo 2016",
-    text: "Represented Works Applications as one of three members. Developed a genetic algorithm to find a minimum all-pair shortest path in a d-regular graph, utilizing the TSUBAME 2.5 supercomputer."
+    title: "Champion",
+    where: "Quazi Azher Ali International Programming Contest, 2014",
+    text: "Team Avengers",
+    picture: "starCup",
   },
   {
-    title: "Champion in Quazi Azher Ali International Programming Contest-2014",
-    text: "Team: Avengers"
+    title: "SRCA Outstanding Contributor Award",
+    where: "Samsung, 2024",
+    text: "The only one from my team",
+    picture: "medal",
   },
   {
-    title: "Champion in 6th National IUT ICT FEST Programming Contest 2014",
-    text: "Team: DU Avengers"
+    title: "Supercon Tokyo",
+    where: "One of three for Works Applications, 2016",
+    text: "A genetic algorithm on the TSUBAME 2.5 supercomputer",
+    picture: "graph",
   },
   {
-    title: "6th Position in ACM ICPC Dhaka Regional 2014",
-    text: "Team: DU Avengers"
+    title: "6th in Dhaka",
+    where: "ACM ICPC Dhaka Regional, 2014",
+    text: "And 7th in 2013, 8th in 2011",
+    picture: "ranks",
   },
   {
-    title: "7th Position in ACM ICPC Dhaka Regional 2013",
-    text: "Team: DU Lebur Shorbot"
+    title: "Master",
+    where: "Codeforces",
+    text: "My best rating, as silent coder",
+    picture: "code",
   },
   {
-    title: "8th Position in ACM ICPC Dhaka Regional 2011",
-    text: "Team: DU Proxima Centauri"
+    title: "Research paper",
+    where: "Wireless Personal Communications, Springer, 2014",
+    text: "Second author. Prioritized Medium Access Control in Cognitive Radio Ad Hoc Networks",
+    picture: "paper",
   },
-  {
-    title: "Achieved max rating Master on Codeforces",
-    text: "ID: silent coder"
-  },
-  {
-    title: "Publication: Prioritized Medium Access Control in Cognitive Radio Ad Hoc Networks",
-    text: "Second author on \"Protocol and Analysis\", Wireless Personal Communications, Springer US, Volume 79, Issue 3, pages 2383-2408, December 2014."
-  }
 ];
 
 export const skills: Item[] = [

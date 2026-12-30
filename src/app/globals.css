@@ -390,3 +390,201 @@ h3 a {
 .smoke {
   transition: opacity 3s;
 }
+/* The story: a line of light with one step for each year. */
+.story {
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  position: relative;
+}
+.story::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: 60px;
+  width: 1.5px;
+  background: linear-gradient(#9feaff66, #ffe2a0);
+}
+.story li {
+  position: relative;
+  padding: 0 0 17vh 34px;
+  font-size: 16px;
+}
+.story li:last-child {
+  padding-bottom: 0;
+}
+.story li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #bff6ff;
+  box-shadow: 0 0 14px 3px #7fe9ff88;
+}
+.story [data-shape="trophy"]::before,
+.story li:last-child::before {
+  background: #ffe9b0;
+  box-shadow: 0 0 18px 5px #ffc24a99;
+}
+.story [data-shape="trophy"] h3,
+.story li:last-child h3 {
+  color: #ffe9b0;
+}
+.time {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  color: #8ff5dc;
+}
+.story h3,
+.cards h3 {
+  font: 750 24px/1.15 var(--font-display);
+  font-stretch: 114%;
+  color: #fff;
+  margin-top: 6px;
+  text-wrap: balance;
+}
+.story p {
+  margin-top: 6px;
+}
+.story details {
+  border: 0;
+  margin-top: 4px;
+}
+.story summary {
+  display: inline-block;
+  padding: 10px 30px 10px 0;
+  font-weight: 600;
+  color: #8ff5dc;
+}
+.story summary::after {
+  top: 5px;
+}
+.story h4 {
+  font-size: 16px;
+  color: #fff;
+  margin: 8px 0 0;
+}
+.story details p {
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+.story .picture {
+  display: none;
+}
+.picture {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 55%, #0d86b866, #021f4299);
+}
+.picture canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.picture img {
+  object-fit: cover;
+}
+/* The awards: cards of glass to swipe. */
+#awards > div {
+  width: 100%;
+}
+#awards h2,
+#awards h2 + p {
+  text-shadow: 0 2px 18px #012a3f;
+}
+.cards {
+  display: flex;
+  gap: 14px;
+  --edge-space: clamp(20px, 5vw, 80px);
+  margin: 20vh calc(-1 * var(--edge-space)) 0;
+  padding: 4px var(--edge-space) 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: var(--edge-space);
+  scrollbar-width: thin;
+  scrollbar-color: #9feaff66 transparent;
+}
+.cards li {
+  flex: 0 0 min(78vw, 300px);
+  scroll-snap-align: start;
+  padding-bottom: 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff24, #ffffff08 45%, #ffffff12), #04305ccc;
+  box-shadow: 0 12px 34px #00142e59, inset 0 1px 0 #ffffff33, inset 0 0 0 1px #ffffff2b;
+}
+.cards .picture {
+  height: 190px;
+}
+.cards h3,
+.cards p {
+  margin: 14px 18px 0;
+}
+.cards h3 {
+  font-size: 20px;
+}
+.cards li:nth-child(-n + 2) h3 {
+  color: #ffe9b0;
+}
+.cards p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.cards .quiet {
+  margin-top: 4px;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .top nav a {
+    padding: 0 5px;
+    font-size: clamp(13px, 3.6vw, 15.5px);
+  }
+  .top nav a:first-child {
+    flex-basis: 42px;
+  }
+  #about > div:not(#home > div) {
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--edge) 86%, transparent) 90px calc(100% - 90px), transparent);
+    backdrop-filter: none;
+    padding: 40px 20px 90px;
+  }
+  .story li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 6px 14px;
+    padding: 0 0 30px 28px;
+  }
+  .story .time,
+  .story details {
+    grid-column: 1 / -1;
+  }
+  .story .picture {
+    display: block;
+    height: 92px;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px #ffffff33;
+  }
+  .story h3 {
+    font-size: 19px;
+    margin-top: 0;
+  }
+  #awards {
+    padding-top: 47svh;
+    min-height: 100svh;
+  }
+  #awards > div:not(#home > div) {
+    background: none;
+    backdrop-filter: none;
+  }
+  .cards {
+    --edge-space: 20px;
+    margin-top: 22px;
+    scrollbar-width: none;
+  }
+}

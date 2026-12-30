@@ -1,0 +1,106 @@
+/** Small flat drawings for the awards, on a paper of 200 x 150. Only the filled part matters: it becomes points of light. */
+type Draw = (c: CanvasRenderingContext2D) => void;
+
+const { sin, cos, PI } = Math;
+
+function star(c: CanvasRenderingContext2D, x: number, y: number, inner: number, outer: number) {
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? inner : outer;
+    const a = -PI / 2 + (i * PI) / 5;
+    c.lineTo(x + cos(a) * r, y + sin(a) * r);
+  }
+  c.fill();
+}
+
+const cup: Draw = (c) => {
+  c.lineWidth = 5;
+  c.beginPath();
+  c.moveTo(66, 26);
+  c.lineTo(134, 26);
+  c.bezierCurveTo(134, 72, 120, 88, 100, 92);
+  c.bezierCurveTo(80, 88, 66, 72, 66, 26);
+  c.fill();
+  c.beginPath();
+  c.arc(62, 46, 16, 1.2, 5.1);
+  c.stroke();
+  c.beginPath();
+  c.arc(138, 46, 16, -1.9, 1.9);
+  c.stroke();
+  c.fillRect(95, 90, 10, 24);
+  c.fillRect(76, 114, 48, 9);
+  c.fillRect(68, 125, 64, 9);
+};
+
+const starCup: Draw = (c) => {
+  cup(c);
+  c.globalCompositeOperation = "destination-out";
+  star(c, 100, 54, 7, 17);
+};
+
+const medal: Draw = (c) => {
+  for (const ribbon of [[72, 14, 92, 14, 108, 62, 92, 66], [128, 14, 108, 14, 94, 56, 110, 64]]) {
+    c.beginPath();
+    for (let i = 0; i < 8; i += 2) c.lineTo(ribbon[i], ribbon[i + 1]);
+    c.fill();
+  }
+  c.lineWidth = 7;
+  c.beginPath();
+  c.arc(100, 98, 34, 0, 7);
+  c.stroke();
+  star(c, 100, 98, 9, 21);
+};
+
+/** A graph where each point has the same number of lines: the task of Supercon 2016. */
+const graph: Draw = (c) => {
+  const n = 12;
+  const dots = Array.from({ length: n }, (_, i): [number, number] => [100 + cos((i / n) * 2 * PI) * 62, 75 + sin((i / n) * 2 * PI) * 60]);
+  c.lineWidth = 1.6;
+  dots.forEach((dot, i) => {
+    for (const step of [1, 5]) {
+      c.beginPath();
+      c.moveTo(...dot);
+      c.lineTo(...dots[(i + step) % n]);
+      c.stroke();
+    }
+    c.beginPath();
+    c.arc(...dot, 6, 0, 7);
+    c.fill();
+  });
+};
+
+const ranks: Draw = (c) => {
+  c.fillRect(74, 58, 52, 76);
+  c.fillRect(20, 84, 50, 50);
+  c.fillRect(130, 100, 50, 34);
+  c.font = "800 34px sans-serif";
+  c.textAlign = "center";
+  c.fillText("6", 100, 50);
+  c.fillText("7", 45, 76);
+  c.fillText("8", 155, 92);
+};
+
+const code: Draw = (c) => {
+  c.lineWidth = 9;
+  c.lineJoin = "round";
+  c.beginPath();
+  c.moveTo(62, 38);
+  c.lineTo(26, 75);
+  c.lineTo(62, 112);
+  c.moveTo(138, 38);
+  c.lineTo(174, 75);
+  c.lineTo(138, 112);
+  c.moveTo(114, 28);
+  c.lineTo(86, 122);
+  c.stroke();
+};
+
+const paper: Draw = (c) => {
+  c.lineWidth = 4;
+  c.strokeRect(58, 12, 84, 124);
+  c.fillRect(70, 24, 44, 9);
+  for (let i = 0; i < 8; i++) c.fillRect(70, 48 + i * 10, i % 4 === 3 ? 36 : 60, 3.5);
+};
+
+export const drawings = { cup, starCup, medal, graph, ranks, code, paper };
+export type DrawingName = keyof typeof drawings;

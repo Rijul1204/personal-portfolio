@@ -1,17 +1,23 @@
+import Image from "next/image";
 import { Header, type MenuItem } from "@/components/Header";
+import { LightPicture } from "@/components/LightPicture";
 import { Points } from "@/components/Points";
 import { Snow } from "@/components/Snow";
 import type { ShapeName } from "@/components/shapes";
-import { achievements, channel, comingPosts, education, ideas, jobs, projects, site, skills } from "@/content";
+import { awards, channel, comingPosts, ideas, projects, site, skills, story, university } from "@/content";
 import { readPosts } from "@/posts";
 
-/** One word can stand for several chapters: About holds the resume, Media holds YouTube, the blog and the ideas. */
+/** One word can stand for several chapters: About holds the story with all jobs and the skills, Media holds YouTube, the blog and the ideas. */
 const menu: MenuItem[] = [
   { id: "about", label: "About" },
+  { id: "awards", label: "Awards" },
   { id: "projects", label: "Projects" },
   { id: "youtube", label: "Media" },
   { id: "contact", label: "Contact" },
 ];
+
+/** Round shapes turn. Flat shapes only swing, so that the reader never sees them from the side. */
+const TURNING: ShapeName[] = ["globe", "trophy", "crystal", "bagel", "bowl"];
 
 interface ChapterProps {
   shape: ShapeName | "name" | "hello";
@@ -35,7 +41,7 @@ const person = {
   url: site.url,
   image: `${site.url}/images/avatar.jpeg`,
   jobTitle: site.role,
-  alumniOf: education.title,
+  alumniOf: university,
   sameAs: [...site.links.filter((l) => l.href.startsWith("https")).map((l) => l.href), channel.href],
 };
 
@@ -53,37 +59,29 @@ export default function Home() {
           <p className="headline">{site.headline}</p>
         </Chapter>
         <Chapter shape="globe" spin="turn" id="about">
-          <h2>Summary</h2>
+          <h2>My story</h2>
           <p>{site.summary}</p>
           <p className="quiet">{site.place}</p>
-        </Chapter>
-        {jobs.map((job, i) => (
-          <Chapter key={job.company} shape={job.shape} spin={["crystal", "bagel", "bowl"].includes(job.shape) ? "turn" : "swing"} id={i === 0 ? "resume" : undefined}>
-            <h2>{job.company}</h2>
-            <p className="quiet">
-              {job.role}
-              {job.time && <><br />{job.time}</>}
-            </p>
-            {job.points.map((point, k) => (
-              <details key={point.title} open={k === 0}>
-                <summary>{point.title}</summary>
-                <p>{point.text}</p>
-              </details>
+          <ol className="story">
+            {story.map((step) => (
+              <li key={step.title} data-shape={step.shape} data-spin={TURNING.includes(step.shape) ? "turn" : "swing"}>
+                <span className="time">{step.time}</span>
+                <div className="picture"><LightPicture name={step.shape} /></div>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+                {step.work && (
+                  <details>
+                    <summary>What I did there</summary>
+                    {step.work.map((item) => (
+                      <div key={item.title}><h4>{item.title}</h4><p>{item.text}</p></div>
+                    ))}
+                  </details>
+                )}
+              </li>
             ))}
-          </Chapter>
-        ))}
-        <Chapter shape="book">
-          <h2>Education</h2>
-          <h3>{education.title}</h3>
-          <p>{education.text}</p>
-        </Chapter>
-        <Chapter shape="trophy" spin="turn">
-          <h2>Achievements</h2>
-          <ul>
-            {achievements.map((a) => (
-              <li key={a.title}><b>{a.title}</b>{a.text}</li>
-            ))}
-          </ul>
+          </ol>
         </Chapter>
         <Chapter shape="stars">
           <h2>Skills</h2>
@@ -92,6 +90,24 @@ export default function Home() {
               <div key={s.title}><dt>{s.title}</dt><dd>{s.text}</dd></div>
             ))}
           </dl>
+        </Chapter>
+        <Chapter shape="trophy" spin="turn" id="awards">
+          <h2>Two times champion</h2>
+          <p>Contests, awards and research.</p>
+          <ul className="cards" tabIndex={0} aria-label="Awards">
+            {awards.map((award) => (
+              <li key={award.where}>
+                <div className="picture">
+                  {award.photo
+                    ? <Image src={award.photo} alt={`${award.title}, ${award.where}`} fill sizes="330px" />
+                    : <LightPicture name={award.picture} />}
+                </div>
+                <h3>{award.title}</h3>
+                <p>{award.where}</p>
+                <p className="quiet">{award.text}</p>
+              </li>
+            ))}
+          </ul>
         </Chapter>
         {projects.map((project, i) => (
           <Chapter key={project.title} shape={project.shape} spin={project.shape === "voice" ? "turn" : "swing"} id={i === 0 ? "projects" : undefined}>
