@@ -24,7 +24,7 @@ export function Snow() {
     const ctx = canvas.getContext("2d")!;
     const gold = glow("#ffe6a3", "#ffc24a40");
     const ice = glow("#e9fdff", "#9feaff30");
-    const flakes: Flake[] = Array.from({ length: innerWidth <= 800 ? 30 : 60 }, () => ({
+    const flakes: Flake[] = Array.from({ length: innerWidth <= 900 ? 30 : 60 }, () => ({
       x: Math.random(), y: Math.random(), near: 0.35 + Math.random() * 0.65,
       phase: Math.random() * 7, golden: Math.random() < 0.8, rest: 0,
     }));

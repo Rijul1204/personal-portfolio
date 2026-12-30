@@ -5,13 +5,11 @@ import type { ShapeName } from "@/components/shapes";
 import { achievements, channel, comingPosts, education, ideas, jobs, projects, site, skills } from "@/content";
 import { readPosts } from "@/posts";
 
+/** One word can stand for several chapters: About holds the resume, Media holds YouTube, the blog and the ideas. */
 const menu: MenuItem[] = [
   { id: "about", label: "About" },
-  { id: "resume", label: "Resume", phone: null },
   { id: "projects", label: "Projects" },
-  { id: "youtube", label: "YouTube", phone: "Media" },
-  { id: "blog", label: "Blog", phone: null },
-  ...(ideas.length > 0 ? [{ id: "ideas", label: "Ideas", phone: null }] : []),
+  { id: "youtube", label: "Media" },
   { id: "contact", label: "Contact" },
 ];
 
