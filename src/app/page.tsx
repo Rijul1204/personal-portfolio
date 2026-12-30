@@ -1,5 +1,6 @@
 import { Header, type MenuItem } from "@/components/Header";
 import { Points } from "@/components/Points";
+import { Snow } from "@/components/Snow";
 import type { ShapeName } from "@/components/shapes";
 import { achievements, channel, comingPosts, education, ideas, jobs, projects, site, skills } from "@/content";
 import { readPosts } from "@/posts";
@@ -45,6 +46,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <Points />
+      <Snow />
       <Header items={menu} />
       <main>
         <Chapter shape="name" spin="still" id="home">

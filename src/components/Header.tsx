@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/content";
+import { addLens } from "./lens";
 
 export interface MenuItem {
   id: string;
@@ -11,14 +10,14 @@ export interface MenuItem {
 
 /** The menu of the home page. It marks the chapter that is on the screen. */
 export function Header({ items }: { items: MenuItem[] }) {
-  const [here, setHere] = useState("");
+  const [here, setHere] = useState("home");
   const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const find = () => {
       const y = scrollY + innerHeight * 0.6;
       const passed = items.filter(({ id }) => (document.getElementById(id)?.offsetTop ?? Infinity) <= y);
-      setHere(passed.at(-1)?.id ?? "");
+      setHere(passed.at(-1)?.id ?? "home");
     };
     find();
     addEventListener("scroll", find, { passive: true });
@@ -28,15 +27,23 @@ export function Header({ items }: { items: MenuItem[] }) {
     return () => removeEventListener("scroll", find);
   }, [items]);
 
-  useEffect(() => {
-    const link = nav.current?.querySelector<HTMLElement>("[aria-current]");
-    if (link && nav.current) nav.current.scrollTo({ left: link.offsetLeft - 90 });
-  }, [here]);
+  useEffect(() => addLens(nav.current!), []);
 
   return (
     <header className="top">
-      <Link href="/" onClick={() => scrollTo({ top: 0 })}>{site.name}</Link>
-      <nav aria-label="Main" ref={nav}>
+      <nav aria-label="Main" className="glass" data-snow ref={nav}>
+        <a
+          href="/"
+          aria-label="Home"
+          aria-current={here === "home" ? "true" : undefined}
+          onClick={(e) => {
+            e.preventDefault();
+            history.replaceState(null, "", "/");
+            scrollTo({ top: 0 });
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z" /></svg>
+        </a>
         {items.map(({ id, label }) => (
           <a
             key={id}
