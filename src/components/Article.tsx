@@ -14,13 +14,13 @@ export type SlugParams = { params: Promise<{ slug: string }> };
 
 const WHERE = {
   blog: { path: "/blog", back: "/blog", label: "Blog" },
-  projects: { path: "/work", back: "/#projects", label: "Projects" },
+  projects: { path: "/work", back: "/#initiatives", label: "Initiatives" },
 };
 
 const find = (kind: PostKind, slug: string) => readPosts(kind).find((post) => post.slug === slug);
 
-/** A blog post without a picture gets one with its title: blog/[slug]/opengraph-image.tsx. */
-const picture = (kind: PostKind, post: Post) =>
+/** The picture of a post for shared links and for the cards. A blog post without one gets a picture with its title: blog/[slug]/opengraph-image.tsx. */
+export const picture = (kind: PostKind, post: Post) =>
   post.share ?? post.image ?? (kind === "blog" ? `/blog/${post.slug}/opengraph-image` : "/images/og/site.jpg");
 
 export async function articleMetadata(kind: PostKind, { params }: SlugParams): Promise<Metadata> {
@@ -61,7 +61,7 @@ export async function Article({ kind, params }: SlugParams & { kind: PostKind })
       />
       <div className="ground" />
       <Snow />
-      <Header page={kind === "blog" ? "youtube" : "projects"} />
+      <Header page={kind === "blog" ? "blog" : "initiatives"} />
       <main className="article">
         <a href={WHERE[kind].back}>{WHERE[kind].label}</a>
         <h1>{post.title}</h1>

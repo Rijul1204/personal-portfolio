@@ -343,6 +343,24 @@ function pencil(): Sampler {
   );
 }
 
+/** Two notes with one beam. */
+function note(): Sampler {
+  const head = (x: number, y: number): Sampler => () => {
+    const [a, q] = [random() * TURN, sqrt(random())];
+    const [u, v] = [cos(a) * 0.62 * q, sin(a) * 0.42 * q];
+    return [x + u * 0.93 - v * 0.37, y + u * 0.37 + v * 0.93, spread() * 0.16];
+  };
+  const beam = (top: number): Sampler => () => {
+    const t = random();
+    return [-0.62 + t * 2.3, top + t * 0.5 + (random() - 0.5) * 0.34, spread() * 0.1];
+  };
+  return mix(
+    [0.2, head(-1.2, -1.5)], [0.2, head(1.1, -1)],
+    [0.26, lines([[[-0.62, -1.4, 0], [-0.62, 1.4, 0]], [[1.68, -0.9, 0], [1.68, 1.9, 0]]], 0.035)],
+    [0.2, beam(1.4)], [0.14, beam(0.86)],
+  );
+}
+
 function page(): Sampler {
   return mix(
     [0.3, lines(box(0, 0, 0, 2.9, 3.9, 0.06), 0.012)],
@@ -400,6 +418,6 @@ export function words(rows: string[], width: number, font: string): Sampler {
 
 export const shapes = {
   globe, crystal, sync, bagel, boxes, fingerprint, bars, bowl, book, trophy, stars, heart, bell, voice, board, pencil,
-  page, bulb,
+  page, bulb, note,
 };
 export type ShapeName = keyof typeof shapes;

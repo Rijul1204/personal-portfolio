@@ -33,7 +33,7 @@ export default function BlogPage() {
       />
       <div className="ground" />
       <Snow />
-      <Header page="youtube" />
+      <Header page="blog" />
       <main className="article">
         <h1>{title}</h1>
         <p>{description}</p>

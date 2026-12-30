@@ -1,4 +1,4 @@
-import { awards, channel, site, university } from "./content";
+import { awards, site, university } from "./content";
 
 const id = `${site.url}/#person`;
 
@@ -19,5 +19,5 @@ export const person = {
   knowsLanguage: ["en", "bn"],
   knowsAbout: ["Distributed systems", "Cloud architecture", "AWS", "AI agents", "Algorithmic programming"],
   award: awards.filter((a) => a.isAward).map((a) => `${a.title}, ${a.where}`),
-  sameAs: [...site.links.filter((l) => l.href.startsWith("https")).map((l) => l.href), channel.href],
+  sameAs: [...site.links.filter((l) => l.href.startsWith("https")).map((l) => l.href), ...site.channels],
 };
