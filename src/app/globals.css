@@ -361,7 +361,9 @@ h3 a {
 .article {
   width: min(720px, 100%);
   margin: auto;
-  padding: 48px 20px 96px;
+  padding: 124px 20px 96px;
+  position: relative;
+  z-index: 2;
 }
 .article h1 {
   font: 600 clamp(30px, 4.2vw, 50px)/1.14 var(--font-display);
@@ -710,4 +712,129 @@ h3 a {
 }
 .entry h2 a:hover {
   text-decoration: underline;
+}
+/* An essay to read: a sheet of warm paper on the blue ground, black ink and one orange. */
+.paper {
+  --ink: #231f1c;
+  --soft: #6b5a48;
+  --orange: #d9480f;
+  --sheet: min(1000px, 100vw - 20px);
+  width: var(--sheet);
+  margin: 36px 0 0 calc(50% - var(--sheet) / 2);
+  padding: clamp(26px, 6vw, 72px) max(18px, (var(--sheet) - 700px) / 2) clamp(48px, 7vw, 88px);
+  background: #fae6c6;
+  color: var(--ink);
+  border-radius: 5px;
+  box-shadow: 0 30px 90px #00142eb3;
+}
+.paper > p {
+  margin-top: 1.25em;
+  font: 400 clamp(18px, 1.5vw + 12.5px, 20px)/1.72 var(--font-book), Georgia, serif;
+  text-wrap: wrap;
+  color: var(--ink);
+}
+/* The flakes fall behind the paper, and the glass is darker, so that the menu stays easy to read. */
+body:has(.paper) .snow {
+  z-index: 1;
+}
+body:has(.paper) .glass {
+  background: linear-gradient(180deg, #ffffff26, #ffffff08 45%, #ffffff14), #04305ce0;
+}
+.article .quiet time ~ span {
+  white-space: nowrap;
+}
+.paper > p:first-child {
+  margin-top: 0;
+}
+.article .paper h2 {
+  margin-top: 2.1em;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--ink);
+}
+.paper figure {
+  margin: 44px 0 0;
+}
+.paper .wide {
+  margin-inline: calc(50% - min(450px, 50vw - 24px));
+}
+.paper .wide img {
+  margin: 0;
+  border-radius: 0;
+}
+.paper h2 + figure {
+  margin-top: 30px;
+}
+.paper figure + p {
+  margin-top: 40px;
+}
+.paper figcaption {
+  max-width: 54ch;
+  margin: 14px auto 0;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--soft);
+}
+.curves svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.curves path {
+  stroke-width: 4;
+}
+.curves .axis {
+  stroke: #231f1c8c;
+  stroke-width: 2;
+}
+.curve.cost {
+  stroke: var(--ink);
+}
+.curve.agency {
+  stroke: #f0530f;
+}
+.curves text {
+  font: 600 19px var(--font-display);
+  letter-spacing: -0.04em;
+}
+.curves .small {
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--soft);
+}
+text.cost {
+  fill: var(--ink);
+}
+text.agency {
+  fill: var(--orange);
+}
+.curves [data-draw] .curve {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.curves [data-draw="go"] .curve {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.curves [data-draw="go"] .agency {
+  transition-delay: 0.5s;
+}
+@media (max-width: 600px) {
+  .curves text {
+    font-size: 27px;
+  }
+  .curves .small {
+    font-size: 23px;
+  }
+}
+@media (max-width: 900px) {
+  .top {
+    transition: translate 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .top[data-away]:not(:focus-within) {
+    translate: 0 -96px;
+  }
 }

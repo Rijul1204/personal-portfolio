@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { Snow } from "@/components/Snow";
 import { site } from "@/content";
 import { author } from "@/person";
 import { longDate, readPosts } from "@/posts";
@@ -30,8 +32,9 @@ export default function BlogPage() {
         }}
       />
       <div className="ground" />
+      <Snow />
+      <Header page="youtube" />
       <main className="article">
-        <a href="/">{site.name}</a>
         <h1>{title}</h1>
         <p>{description}</p>
         {posts.map((post) => (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Header, type MenuItem } from "@/components/Header";
+import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { LightPicture } from "@/components/LightPicture";
 import { Points } from "@/components/Points";
@@ -9,15 +9,6 @@ import type { ShapeName } from "@/components/shapes";
 import { awards, channel, comingPosts, ideas, projects, site, skills, story } from "@/content";
 import { person } from "@/person";
 import { readPosts } from "@/posts";
-
-/** One word can stand for several chapters: About holds the story with all jobs and the skills, Media holds YouTube, the blog and the ideas. */
-const menu: MenuItem[] = [
-  { id: "about", label: "About" },
-  { id: "awards", label: "Awards" },
-  { id: "projects", label: "Projects" },
-  { id: "youtube", label: "Media" },
-  { id: "contact", label: "Contact" },
-];
 
 /** Round shapes turn. Flat shapes only swing, so that the reader never sees them from the side. */
 const TURNING: ShapeName[] = ["globe", "trophy", "crystal", "bagel", "bowl"];
@@ -48,7 +39,7 @@ export default function Home() {
       <JsonLd data={{ "@type": "ProfilePage", url: site.url, mainEntity: person }} />
       <Points />
       <Snow />
-      <Header items={menu} />
+      <Header />
       <main>
         <Chapter shape="name" spin="still" id="home">
           <h1 className="hidden">{site.name}</h1>
