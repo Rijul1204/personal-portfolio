@@ -146,7 +146,7 @@ function start(canvas: HTMLCanvasElement, font: string) {
   let tops: number[] = [];
   let height = innerHeight;
   const measure = () => {
-    tops = chapters.map((chapter) => chapter.offsetTop);
+    tops = chapters.map((chapter) => chapter.getBoundingClientRect().top + scrollY);
   };
   const resize = () => {
     height = innerHeight;
@@ -193,7 +193,10 @@ function start(canvas: HTMLCanvasElement, font: string) {
     let i = 0;
     while (i < tops.length - 1 && tops[i + 1] <= y) i++;
     if (i === tops.length - 1) return i;
-    const way = (y - (tops[i + 1] - height * 0.6)) / (height * 0.6);
+    const gap = tops[i + 1] - tops[i];
+    // Steps of the story stand close together: the change is short, so that each picture is complete for a while.
+    const change = gap < height ? gap * 0.3 : height * 0.6;
+    const way = (y - (tops[i + 1] - change)) / change;
     return i + Math.min(0.9999, Math.max(0, way));
   };
 
