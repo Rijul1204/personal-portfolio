@@ -24,6 +24,7 @@ body {
   inset: 0;
   background: radial-gradient(75vmax 75vmax at var(--glow-x) 45%, var(--glow), var(--edge) 72%);
 }
+.smoke,
 .points {
   position: fixed;
   inset: 0;
@@ -214,8 +215,8 @@ summary:focus-visible {
   padding: 0 16px;
   border-radius: 21px;
   color: #eafdff;
-  font-weight: 500;
-  font-size: 15px;
+  font-weight: 600;
+  font-size: 15.5px;
   text-decoration: none;
   text-shadow: 0 1px 6px #00203f99;
   white-space: nowrap;
@@ -237,9 +238,6 @@ summary:focus-visible {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linejoin: round;
-}
-.top .narrow {
-  display: none;
 }
 .glass {
   position: relative;
@@ -282,7 +280,7 @@ summary:focus-visible {
   height: 100%;
   pointer-events: none;
 }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .top {
     inset: 10px 10px auto;
   }
@@ -295,17 +293,9 @@ summary:focus-visible {
   .top nav a {
     flex: 1 1 auto;
     padding: 0 8px;
-    font-size: 15.5px;
-    font-weight: 600;
   }
   .top nav a:first-child {
     flex: 0 0 48px;
-  }
-  .top .wide {
-    display: none;
-  }
-  .top .narrow {
-    display: inline;
   }
   section {
     align-items: flex-start;
@@ -396,4 +386,7 @@ h3 a {
   to {
     opacity: 0;
   }
+}
+.smoke {
+  transition: opacity 3s;
 }

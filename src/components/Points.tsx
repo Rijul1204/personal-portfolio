@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { Smoke } from "./Smoke";
 import { type Sampler, type ShapeName, shapes, words } from "./shapes";
 
 /** Colours of a chapter: edge and glow of the ground, then the two colours of the points. */
@@ -77,6 +78,7 @@ export function Points() {
   return (
     <>
       <div className="ground" />
+      <Smoke />
       <canvas ref={canvasRef} className="points" aria-hidden="true" />
     </>
   );
@@ -86,7 +88,8 @@ function start(canvas: HTMLCanvasElement, font: string) {
   const chapters = [...document.querySelectorAll<HTMLElement>("[data-shape]")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement.style;
-  const small = innerWidth <= 800;
+  /** Phones and upright tablets: the shape stands above the text. The same width as in globals.css. */
+  const small = innerWidth <= 900;
   const count = small ? 20000 : 46000;
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
@@ -94,8 +97,10 @@ function start(canvas: HTMLCanvasElement, font: string) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 
+  const distance = small ? 11 : 9;
+  const screenWidth = 2 * Math.tan(Math.PI / 8) * distance * (innerWidth / innerHeight);
   const sampler = (name: string): Sampler => {
-    if (name === "name") return words(small ? ["Rashedul", "Hasan", "Rijul"] : ["Rashedul", "Hasan Rijul"], small ? 3.9 : 9.6, font);
+    if (name === "name") return words(small ? ["Rashedul", "Hasan", "Rijul"] : ["Rashedul", "Hasan Rijul"], Math.min(small ? 5.4 : 9.6, screenWidth * 0.86), font);
     if (name === "hello") return words(["Hello"], small ? 3.8 : 4.8, font);
     return shapes[name as ShapeName]();
   };
@@ -147,7 +152,7 @@ function start(canvas: HTMLCanvasElement, font: string) {
     height = innerHeight;
     renderer.setSize(innerWidth, height, false);
     camera.aspect = innerWidth / height;
-    camera.position.z = small ? 11 : 9;
+    camera.position.z = distance;
     camera.updateProjectionMatrix();
     measure();
   };
@@ -158,7 +163,9 @@ function start(canvas: HTMLCanvasElement, font: string) {
     const name = chapters[i].dataset.shape!;
     if (name === "name") return [0, small ? 0.9 : 0.75, 1];
     if (small) return [0, 1.75, name === "hello" ? 1 : 0.6];
-    return [(innerWidth / height) * 1.65, 0, SCALE[name] ?? 1.08];
+    // The shape stays in the right half of the screen, also on an upright tablet.
+    const fit = Math.min(1, (screenWidth * 0.5) / 5.1);
+    return [(innerWidth / height) * 1.65, 0, (SCALE[name] ?? 1.08) * fit];
   };
   const spin = (i: number) => SPIN[(chapters[i].dataset.spin ?? "swing") as keyof typeof SPIN];
 
