@@ -13,6 +13,8 @@ export const site = {
     "Senior Software Engineer at Samsung and co-founder of GlaceIt in Vancouver, before at Amazon and PayPal. Writes about AI agents and software.",
   summary: "Over 10 years of scalable cloud systems, for global companies and startups.",
   place: "Vancouver, Canada",
+  /** For search engines: these channels belong to the same person. */
+  channels: ["https://www.youtube.com/@thepencilcoach", "https://www.youtube.com/@rashedulhasanrijul5506"],
   links: [
     { label: "Email", href: "mailto:rashedulhasanrijul@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rashedul-hasan-rijul-4335a170/" },
@@ -274,105 +276,68 @@ export const skills: Item[] = [
   }
 ];
 
-export interface Project {
+export interface Initiative {
   title: string;
-  tagline?: string;
+  /** With whom, or what it is. */
+  tagline: string;
   text: string;
   shape: ShapeName;
-  links: { label: string; href: string }[];
+  /** Strong and public numbers only: a visitor can check them. */
+  facts?: { value: string; label: string }[];
+  links?: { label: string; href: string }[];
 }
 
-export const projects: Project[] = [
+export const initiatives: Initiative[] = [
   {
     title: "DonorLog",
-    tagline: "Comprehensive Donor Management Platform",
-    text: "Built and launched DonorLog, a comprehensive donor management platform for nonprofits featuring donor database management, campaign tracking, and automated workflows.",
+    tagline: "An initiative with GlaceIt",
+    text: "Donor management for nonprofits: donors, campaigns and automated workflows in one place.",
     shape: "heart",
+    facts: [{ value: "5", label: "active paying users" }],
     links: [
-      {
-        label: "Visit donorlog.com",
-        href: "https://www.donorlog.com/"
-      },
-      {
-        label: "Read more",
-        href: "/work/donorlog-platform"
-      }
-    ]
+      { label: "Visit donorlog.com", href: "https://www.donorlog.com/" },
+      { label: "Read more", href: "/work/donorlog-platform" },
+    ],
   },
   {
-    title: "Rio",
-    tagline: "Your AI personal manager",
-    text: "Like a personal secretary, Rio keeps track of your tasks, calendar, and reminders and updates your plans when you ask.",
+    title: "Meet Rio",
+    tagline: "An initiative with RCUBE Innovations",
+    text: "An AI personal assistant. Rio keeps track of your tasks, calendar and reminders, and updates your plans when you ask.",
     shape: "bell",
+    facts: [
+      { value: "100+", label: "downloads on Google Play" },
+      { value: "5.0", label: "stars on Google Play" },
+    ],
     links: [
-      {
-        label: "Visit meetrio.ai",
-        href: "https://www.meetrio.ai"
-      }
-    ]
+      { label: "Visit meetrio.ai", href: "https://www.meetrio.ai" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=ai.meetrio.app" },
+      { label: "App Store", href: "https://apps.apple.com/app/id6812657877" },
+    ],
   },
   {
-    title: "AI-Powered Corporate Assistant",
-    text: "Developed an AI agent with text-to-speech and speech-to-text features using Python FastAPI and React Native, streamlining corporate onboarding processes.",
+    title: "The Pencil Coach",
+    tagline: "A YouTube channel",
+    text: "Big self-help ideas as simple hand-drawn lessons.",
+    shape: "pencil",
+    facts: [{ value: "800+", label: "subscribers" }],
+    links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/@thepencilcoach" }],
+  },
+  {
+    title: "Pencil Studio",
+    tagline: "A music app for the Mac, in the making",
+    text: "I direct the music, and the app plays it with real instruments. I use it for my own songs and films.",
     shape: "voice",
+  },
+  {
+    title: "Music and Animation",
+    tagline: "My own YouTube channel",
+    text: "Here I build my music portfolio and my animated videos.",
+    shape: "note",
     links: [
-      {
-        label: "Read more",
-        href: "/work/ai-corporate-assistant"
-      }
-    ]
+      { label: "Visit the channel", href: "https://www.youtube.com/@rashedulhasanrijul5506" },
+      { label: "Watch Strings Unattached", href: "https://youtu.be/uOlZFItFmmU" },
+    ],
   },
-  {
-    title: "Whiteboard Application",
-    text: "Engineered a web-based collaborative platform enabling users to draw simultaneously on a shared canvas, regardless of their location. This project demonstrates the use of Spring Boot for the backend, a messaging system for real-time data exchange, and WebSockets for maintaining persistent, live connections between clients and the server.",
-    shape: "board",
-    links: [
-      {
-        label: "See it on GitHub",
-        href: "https://github.com/Rijul1204/shared-board"
-      }
-    ]
-  }
-];
-
-export const channel = {
-  title: "The Pencil Coach",
-  text: "The Pencil Coach turns big self-help ideas into simple hand-drawn lessons. Each video is about 5 minutes and ends with one small tool you can use today.",
-  href: "https://www.youtube.com/@thepencilcoach",
-  videos: [
-  {
-    title: "How Elon Musk Thinks: First Principles",
-    id: "KOdc6yRyH_0"
-  },
-  {
-    title: "Latent Potential: Why You Don't See Results Yet (Atomic Habits)",
-    id: "mg3qMMOY8_Q"
-  },
-  {
-    title: "How to Stop Comparing Yourself to Others",
-    id: "MxAniPm4sNE"
-  },
-  {
-    title: "How to Be More Disciplined With LESS Willpower | Ideas from Atomic Habits by James Clear",
-    id: "g9h13Jn1WAI"
-  },
-  {
-    title: "The 4 Questions That Double Your Daily Energy",
-    id: "PC17ST_ckn8"
-  },
-  {
-    title: "How to Stop Worrying: Brian Tracy's Worry Buster",
-    id: "b38YX7nGdE0"
-  }
-],
-};
-
-/** Posts that are announced on the home page but are not in content/blog yet. */
-export const comingPosts: Item[] = [
-  {
-    title: "Rashedul's Agentic World: Harnessing Claude and Codex as Reviewer and Implementor",
-    text: "I open-sourced the Claude Code skills I use daily. The cornerstone pairs Claude and OpenAI Codex as Reviewer and Implementor on one shared thread."
-  }
 ];
 
 /** Each idea is one line. The chapter shows when there is at least one. */

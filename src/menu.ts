@@ -4,10 +4,10 @@ export interface MenuItem {
   label: string;
 }
 
-/** One word can stand for several chapters: Home (the house) holds the story with all jobs and the skills, Media holds YouTube, the blog and the ideas. */
+/** Home (the house) holds the story with all jobs and the skills. */
 export const menu: MenuItem[] = [
   { id: "awards", label: "Awards" },
-  { id: "projects", label: "Projects" },
-  { id: "youtube", label: "Media" },
+  { id: "initiatives", label: "Initiatives" },
+  { id: "blog", label: "Blog" },
   { id: "contact", label: "Contact" },
 ];
