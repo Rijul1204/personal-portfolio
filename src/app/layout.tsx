@@ -1,190 +1,34 @@
-import '@once-ui-system/core/css/styles.css';
-import '@once-ui-system/core/css/tokens.css';
-import '@/resources/custom.css'
-
-import classNames from "classnames";
-
-import { Background, Column, Flex, Meta, opacity, SpacingToken } from "@once-ui-system/core";
-import { Footer, Header, RouteGuard, Providers } from '@/components';
-import { baseURL, effects, fonts, style, dataStyle, home } from '@/resources';
 import { Analytics } from "@vercel/analytics/next";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { site } from "@/content";
+import "./globals.css";
 
-export async function generateMetadata() {
-  const ogImageUrl = `${baseURL}${home.image}`;
-  
-  return {
-    metadataBase: new URL(baseURL),
-    title: home.title,
-    description: home.description,
-    openGraph: {
-      title: home.title,
-      description: home.description,
-      url: baseURL,
-      siteName: home.title,
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: home.title,
-        },
-      ],
-      locale: 'en_US',
-      type: 'website',
-    },
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" });
 
-    twitter: {
-      card: 'summary_large_image',
-      title: home.title,
-      description: home.description,
-      images: [ogImageUrl],
-    },
-  };
-}
+const description = `${site.role}. ${site.headline}.`;
+const images = [{ url: "/images/og/site.jpg", width: 1200, height: 630, alt: site.name }];
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}, ${site.role}`, template: `%s | ${site.name}` },
+  description,
+  authors: [{ name: site.name, url: site.url }],
+  openGraph: { type: "website", siteName: site.name, title: site.name, description, url: "/", locale: "en_US", images },
+  twitter: { card: "summary_large_image", title: site.name, description, images },
+};
+
+export const viewport: Viewport = { themeColor: "#042a52", colorScheme: "dark" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Flex
-      suppressHydrationWarning
-      as="html"
-      lang="en"
-      fillWidth
-      className={classNames(
-        fonts.heading.variable,
-        fonts.body.variable,
-        fonts.label.variable,
-        fonts.code.variable,
-      )}
-    >
-      <head>
-        <meta name="title" property="og:title" content={home.title} />
-        <meta name="description" property="og:description" content={home.description} />
-        <meta name="image" property="og:image" content={`${baseURL}${home.image}`} />
-        <meta name="author" content="Rashedul Hasan Rijul" />
-        <script
-          id="theme-init"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const root = document.documentElement;
-                  const defaultTheme = 'system';
-                  
-                  // Set defaults from config
-                  const config = ${JSON.stringify({
-                    brand: style.brand,
-                    accent: style.accent,
-                    neutral: style.neutral,
-                    solid: style.solid,
-                    'solid-style': style.solidStyle,
-                    border: style.border,
-                    surface: style.surface,
-                    transition: style.transition,
-                    scaling: style.scaling,
-                    'viz-style': dataStyle.variant,
-                  })};
-                  
-                  // Apply default values
-                  Object.entries(config).forEach(([key, value]) => {
-                    root.setAttribute('data-' + key, value);
-                  });
-                  
-                  // Resolve theme
-                  const resolveTheme = (themeValue) => {
-                    if (!themeValue || themeValue === 'system') {
-                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                    }
-                    return themeValue;
-                  };
-                  
-                  // Apply saved theme
-                  const savedTheme = localStorage.getItem('data-theme');
-                  const resolvedTheme = resolveTheme(savedTheme);
-                  root.setAttribute('data-theme', resolvedTheme);
-                  
-                  // Apply any saved style overrides
-                  const styleKeys = Object.keys(config);
-                  styleKeys.forEach(key => {
-                    const value = localStorage.getItem('data-' + key);
-                    if (value) {
-                      root.setAttribute('data-' + key, value);
-                    }
-                  });
-                } catch (e) {
-                  console.error('Failed to initialize theme:', e);
-                  document.documentElement.setAttribute('data-theme', 'dark');
-                }
-              })();
-            `,
-          }}
-        />
-      </head>
-      <Providers>
-        <Column as="body" background="page" fillWidth style={{minHeight: "100vh"}} margin="0" padding="0" horizontal="center">
-          <Background
-            position="fixed"
-            mask={{
-              x: effects.mask.x,
-              y: effects.mask.y,
-              radius: effects.mask.radius,
-              cursor: effects.mask.cursor,
-            }}
-            gradient={{
-              display: effects.gradient.display,
-              opacity: effects.gradient.opacity as opacity,
-              x: effects.gradient.x,
-              y: effects.gradient.y,
-              width: effects.gradient.width,
-              height: effects.gradient.height,
-              tilt: effects.gradient.tilt,
-              colorStart: effects.gradient.colorStart,
-              colorEnd: effects.gradient.colorEnd,
-            }}
-            dots={{
-              display: effects.dots.display,
-              opacity: effects.dots.opacity as opacity,
-              size: effects.dots.size as SpacingToken,
-              color: effects.dots.color,
-            }}
-            grid={{
-              display: effects.grid.display,
-              opacity: effects.grid.opacity as opacity,
-              color: effects.grid.color,
-              width: effects.grid.width,
-              height: effects.grid.height,
-            }}
-            lines={{
-              display: effects.lines.display,
-              opacity: effects.lines.opacity as opacity,
-              size: effects.lines.size as SpacingToken,
-              thickness: effects.lines.thickness,
-              angle: effects.lines.angle,
-              color: effects.lines.color,
-            }}
-          />
-          <Flex fillWidth minHeight="16" hide="s"/>
-            <Header />
-            <Flex
-              zIndex={0}
-              fillWidth
-              padding="l"
-              horizontal="center"
-              flex={1}
-            >
-              <Flex horizontal="center" fillWidth minHeight="0">
-                <RouteGuard>
-                  {children}
-                </RouteGuard>
-              </Flex>
-            </Flex>
-            <Footer/>
-            <Analytics />
-          </Column>
-        </Providers>
-      </Flex>
+    // The points component writes the colours of the chapter on this element.
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+      <body>
+        {children}
+        <Analytics />
+      </body>
+    </html>
   );
 }
