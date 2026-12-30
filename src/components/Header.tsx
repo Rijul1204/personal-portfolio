@@ -20,7 +20,7 @@ export function Header({ page }: { page?: string }) {
     addEventListener("scroll", find, { passive: true });
     // A link from another page, for example /#blog, must show the text of the chapter and not only its start.
     const id = location.hash.slice(1);
-    if (items.some((item) => item.id === id)) requestAnimationFrame(() => goTo(id));
+    if (id && document.getElementById(id)) requestAnimationFrame(() => goTo(id));
     return () => removeEventListener("scroll", find);
   }, [page]);
 
