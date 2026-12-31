@@ -84,6 +84,43 @@ const doubleP: Draw = (c) => {
   c.fill(letter);
 };
 
+/** The face of a happy baby with one curl, between two stars. */
+const baby: Draw = (c) => {
+  const dot = (x: number, y: number, r: number) => {
+    c.beginPath();
+    c.arc(x, y, r, 0, 2 * PI);
+    c.fill();
+  };
+  dot(100, 84, 46);
+  dot(54, 87, 11);
+  dot(146, 87, 11);
+  c.lineCap = "round";
+  c.lineWidth = 5;
+  c.beginPath();
+  c.moveTo(100, 40);
+  c.bezierCurveTo(88, 14, 122, 8, 118, 24);
+  c.bezierCurveTo(116, 32, 105, 29, 109, 21);
+  c.stroke();
+  for (const [x, y, r] of [[28, 38, 11], [172, 48, 8]]) {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const [a, q] = [(i * PI) / 5 - PI / 2, i % 2 ? r * 0.45 : r];
+      c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q);
+    }
+    c.fill();
+  }
+  c.globalCompositeOperation = "destination-out";
+  for (const x of [81, 119]) {
+    c.beginPath();
+    c.arc(x, 82, 8, PI, 2 * PI);
+    c.stroke();
+  }
+  c.beginPath();
+  c.arc(100, 94, 16, 0, PI);
+  c.closePath();
+  c.fill();
+};
+
 const starCup: Draw = (c) => {
   cup(c);
   c.globalCompositeOperation = "destination-out";
@@ -168,5 +205,5 @@ const paper: Draw = (c) => {
   for (let i = 0; i < 8; i++) c.fillRect(70, 48 + i * 10, i % 4 === 3 ? 36 : 60, 3.5);
 };
 
-export const drawings = { firstCup, twoCups, plane, doubleP, starCup, medal, laurel, graph, ranks, code, paper };
+export const drawings = { firstCup, twoCups, plane, doubleP, baby, starCup, medal, laurel, graph, ranks, code, paper };
 export type DrawingName = keyof typeof drawings;
