@@ -353,6 +353,7 @@ export const initiatives: Initiative[] = [
     tagline: "A music app for the Mac, in the making",
     text: "I direct the music, and the app plays it with real instruments. I use it for my own songs and films.",
     shape: "voice",
+    links: [{ label: "Watch it on YouTube", href: "https://youtu.be/uOlZFItFmmU" }],
   },
   {
     title: "Music and Animation",
