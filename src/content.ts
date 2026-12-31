@@ -210,8 +210,8 @@ export const story: Step[] = [
   },
   {
     time: "2025",
-    title: "Joined GlaceIt",
-    text: "One of the co-founders.",
+    title: "Co-founded GlaceIt",
+    text: "AI-native software solutions.",
     shape: "crystal",
   },
   {
@@ -224,8 +224,8 @@ export const story: Step[] = [
   },
   {
     time: "2026",
-    title: "Joined RCUBE Innovations",
-    text: "Consultant.",
+    title: "Started consulting RCUBE Innovations",
+    text: "To help grow their business.",
     shape: "bell",
   },
 ];
