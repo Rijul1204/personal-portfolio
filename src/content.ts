@@ -341,7 +341,7 @@ export const initiatives: Initiative[] = [
     tagline: "An initiative with GlaceIt",
     text: "Donor management for nonprofits: donors, campaigns and automated workflows in one place.",
     shape: "heart",
-    facts: [{ value: "5", label: "active paying users" }],
+    facts: [{ value: "5", label: "paying enterprise charities in Canada" }],
     links: [
       { label: "Visit donorlog.com", href: "https://www.donorlog.com/" },
       { label: "Read more", href: "/work/donorlog-platform" },
