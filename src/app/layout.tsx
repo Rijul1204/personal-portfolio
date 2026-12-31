@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   authors: [{ name: site.name, url: site.url }],
   openGraph: { type: "website", siteName: site.name, title: site.name, description, url: "/", locale: "en_US", images },
-  twitter: { card: "summary_large_image", title: site.name, description, images },
+  twitter: { card: "summary_large_image", creator: "@rijul1204", title: site.name, description, images },
 };
 
 export const viewport: Viewport = { themeColor: "#042a52", colorScheme: "dark" };
