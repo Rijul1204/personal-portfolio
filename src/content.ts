@@ -1,7 +1,15 @@
 import type { PictureName } from "./components/LightPicture";
+import type { IconName } from "./components/ContactLinks";
 import type { ShapeName } from "./components/shapes";
 
 /** All text of the site. Change a text here, and the page changes. */
+
+export interface ContactLink {
+  label: string;
+  text: string;
+  icon: IconName;
+  href: string;
+}
 
 export const site = {
   url: "https://www.rashedulhasanrijul.com",
@@ -15,11 +23,12 @@ export const site = {
   place: "Vancouver, Canada",
   /** For search engines: these channels belong to the same person. */
   channels: ["https://www.youtube.com/@thepencilcoach", "https://www.youtube.com/@rashedulhasanrijul5506"],
+  /** Each one is a row below "Get in touch". A new icon goes into ContactLinks.tsx. */
   links: [
-    { label: "Email", href: "mailto:rashedulhasanrijul@gmail.com" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/rashedul-hasan-rijul-4335a170/" },
-    { label: "GitHub", href: "https://github.com/Rijul1204/" },
-  ],
+    { label: "Email", text: "Write to me", icon: "email", href: "mailto:rashedulhasanrijul@gmail.com" },
+    { label: "LinkedIn", text: "My work and my contacts", icon: "linkedin", href: "https://www.linkedin.com/in/rashedul-hasan-rijul-4335a170/" },
+    { label: "GitHub", text: "My code", icon: "github", href: "https://github.com/Rijul1204/" },
+  ] satisfies ContactLink[],
 };
 
 export interface Item {
