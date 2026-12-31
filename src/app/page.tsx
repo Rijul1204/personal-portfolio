@@ -48,7 +48,7 @@ export default function Home() {
         <Chapter shape="name" spin="still" id="home">
           <h1 className="hidden">{site.name}</h1>
           <p className="role">{site.role}</p>
-          <p className="headline">{site.headline}</p>
+          <p className="headline">{site.headline} <b>{site.mastery}</b></p>
         </Chapter>
         <Chapter shape="globe" spin="turn" id="about">
           <h2>My story</h2>
