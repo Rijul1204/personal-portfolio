@@ -139,7 +139,7 @@ export const story: Step[] = [
     time: "Dec 2020",
     title: "Joined Amazon",
     text: "Software Development Engineer.",
-    shape: "boxes",
+    shape: "smile",
     work: [
       {
         title: "Cloud-based Reserve System",
