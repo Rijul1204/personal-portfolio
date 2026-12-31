@@ -123,31 +123,6 @@ function crystal(): Sampler {
   return lines(out, 0.012);
 }
 
-/** Two data stores that stay the same: DynamoDB and OpenSearch. */
-function sync(): Sampler {
-  const store = (x: number): Sampler => () => {
-    const y = ((random() * 3) | 0) * 1.05 - 1.45;
-    const part = random();
-    const a = random() * TURN;
-    if (part < 0.45) return [x + cos(a) * 1.02, y + pick([0, 0.75]), sin(a) * 1.02];
-    if (part < 0.7) {
-      const r = sqrt(random());
-      return [x + cos(a) * r, y + 0.75, sin(a) * r];
-    }
-    return [x + cos(a) * 1.02, y + random() * 0.75, sin(a) * 1.02];
-  };
-  const streams: Sampler = () => {
-    const k = (random() * 5) | 0;
-    const t = random();
-    return [
-      -0.75 + t * 1.5,
-      -1.05 + k * 0.55 + sin(t * PI) * 0.35 * (k % 2 ? 1 : -1) + spread() * 0.02,
-      cos(k * 1.3) * 0.5 + spread() * 0.02,
-    ];
-  };
-  return mix([0.34, store(-1.75)], [0.34, store(1.75)], [0.32, streams]);
-}
-
 function bagel(): Sampler {
   const seeds = Array.from({ length: 110 }, () => [random() * TURN, 0.25 + random() * 1.7]);
   const on = (a: number, b: number, r = 0.86): Place => [
@@ -160,38 +135,6 @@ function bagel(): Sampler {
       return on(a + spread() * 0.025, b + spread() * 0.05, 0.92);
     }],
   );
-}
-
-function boxes(): Sampler {
-  const out: Line[] = [];
-  const heights = [3, 1, 2, 2, 3, 1, 1, 2, 3];
-  heights.forEach((h, i) => {
-    const x = (((i / 3) | 0) - 1) * 1.25;
-    const z = ((i % 3) - 1) * 1.25;
-    for (let level = 0; level < h; level++) {
-      const y = level * 1.15 - 1.6;
-      out.push(
-        ...box(x, y, z, 1.02),
-        [[x - 0.51, y + 0.51, z], [x + 0.51, y + 0.51, z], 0.7],
-        [[x, y + 0.51, z - 0.51], [x, y + 0.51, z + 0.51], 0.35],
-      );
-    }
-  });
-  return lines(out, 0.01);
-}
-
-function fingerprint(): Sampler {
-  return () => {
-    let a: number, k: number, x: number, y: number;
-    do {
-      k = ((random() * 15) | 0) + 0.5;
-      a = random() * TURN;
-      const r = k * 0.155;
-      x = cos(a) * r * 0.78;
-      y = sin(a) * r + (sin(a) < 0 ? -r * 0.25 : 0) + sin(x * 3 + k) * 0.05;
-    } while (sin(a * 2.3 + k * 2.1) > 0.86);
-    return [x + spread() * 0.025, y + 0.2 + spread() * 0.025, cos(x * 0.9) * 0.8 - 0.6 + spread() * 0.02];
-  };
 }
 
 function bars(): Sampler {
@@ -280,26 +223,6 @@ function voice(): Sampler {
     const r = 1.45 + (random() < 0.35 ? random() : 0) * loud * 1.1;
     return [sin(b) * cos(a) * r, cos(b) * r, sin(b) * sin(a) * r];
   };
-}
-
-function board(): Sampler {
-  return mix(
-    [0.34, lines(box(0, 0, 0, 4.6, 3, 0.1), 0.012)],
-    [0.33, () => {
-      const t = random() * TURN;
-      return [
-        -0.95 + cos(t) * 0.85 + cos(t * 3) * 0.18, 0.2 + sin(t) * 0.8 + sin(t * 2) * 0.2, 0.12 + spread() * 0.03,
-      ];
-    }],
-    [0.26, () => {
-      const t = random();
-      return [0.35 + t * 1.6, -0.2 + sin(t * 13) * 0.55 * (1 - t * 0.4), 0.12 + spread() * 0.03];
-    }],
-    [0.07, () => {
-      const [x, y] = pick([[-0.2, 0.95], [1.95, -0.4]]);
-      return [x + spread() * 0.06, y + spread() * 0.06, 0.3];
-    }],
-  );
 }
 
 /** One group for each kind of skill. */
@@ -414,6 +337,7 @@ function drawn(name: DrawingName): Sampler {
 const plane = () => drawn("plane");
 const doubleP = () => drawn("doubleP");
 const smile = () => drawn("smile");
+const oval = () => drawn("oval");
 const baby = () => drawn("baby");
 
 /** Words made of points. `font` is the font family of the page. */
@@ -442,7 +366,7 @@ export function words(rows: string[], width: number, font: string): Sampler {
 }
 
 export const shapes = {
-  globe, crystal, sync, bagel, boxes, fingerprint, bars, bowl, book, trophy, stars, heart, bell, voice, board, pencil,
-  page, bulb, note, plane, doubleP, smile, baby,
+  globe, crystal, bagel, bars, bowl, book, trophy, stars, heart, bell, voice, pencil,
+  page, bulb, note, plane, doubleP, smile, oval, baby,
 };
 export type ShapeName = keyof typeof shapes;

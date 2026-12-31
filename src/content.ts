@@ -186,7 +186,7 @@ export const story: Step[] = [
     time: "Jun 2024",
     title: "Joined Samsung",
     text: "Senior Software Engineer.",
-    shape: "sync",
+    shape: "oval",
     work: [
       {
         title: "Samsung Account B2B Authentication",
