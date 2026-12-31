@@ -1099,10 +1099,10 @@ text.agency {
     background: radial-gradient(420px 420px at 85% 22%, #0b86b8, transparent 75%), #042a52;
     transition: translate 0.4s cubic-bezier(0.3, 0, 0.2, 1);
   }
-  .side[data-shut]:not(:hover, :focus-within) {
+  .side[data-shut] {
     translate: -288px;
   }
-  .side[data-shut]:not(:hover, :focus-within) > div {
+  .side[data-shut] > div {
     visibility: hidden;
   }
   .side .snow {
@@ -1186,12 +1186,6 @@ text.agency {
     border: 0;
     border-radius: 0 6px 6px 0;
     cursor: pointer;
-    transition: opacity 0.3s;
-  }
-  .side:not([data-shut]) .tab,
-  .side:hover .tab {
-    opacity: 0;
-    pointer-events: none;
   }
   .tab i {
     width: 18px;
@@ -1279,5 +1273,92 @@ text.agency {
 @media (min-width: 1100px) {
   .contacts:has(li:nth-child(4)) {
     grid-template-columns: 1fr 1fr;
+  }
+}
+/* The line that moves through the text. It stands beside the blue side and goes with it. */
+.slider {
+  display: none;
+}
+@media (min-width: 901px) {
+  .slider {
+    display: block;
+    position: fixed;
+    z-index: 3;
+    left: 300px;
+    top: 92px;
+    bottom: 34px;
+    width: 40px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: translate 0.4s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .side[data-shut] ~ .slider {
+    translate: -288px;
+  }
+  .slider[data-held] {
+    cursor: grabbing;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(#c23f0b 0 0) no-repeat 0 0 / 100% var(--at), #231f1c38;
+  }
+  .slider i {
+    position: absolute;
+    left: 16px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    background: #fae6c6;
+    border: 2px solid #8d7a66;
+    border-radius: 50%;
+  }
+  .slider i[data-past] {
+    background: #c23f0b;
+    border-color: #c23f0b;
+  }
+  .slider b {
+    position: absolute;
+    top: var(--at);
+    left: 9px;
+    width: 22px;
+    height: 22px;
+    margin-top: -11px;
+    background: #c23f0b;
+    border: 3px solid #fff7e8;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px #231f1c66;
+    transition: scale 0.2s;
+  }
+  .slider:is(:hover, [data-held]) b {
+    scale: 1.2;
+  }
+  .slider span {
+    position: absolute;
+    top: var(--at);
+    left: 46px;
+    translate: 0 -50%;
+    padding: 8px 13px;
+    font: 500 16px var(--font-text);
+    white-space: nowrap;
+    color: #fff3cf;
+    background: #042a52;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px #231f1c40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .slider:is(:hover, :focus-visible, [data-held]) span {
+    opacity: 1;
+  }
+  .slider:focus-visible {
+    outline: 2px solid #c23f0b;
+    border-radius: 6px;
   }
 }
