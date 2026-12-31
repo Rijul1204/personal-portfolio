@@ -19,7 +19,7 @@ export const site = {
   /** For Google and for shared links. */
   description:
     "Senior Software Engineer at Samsung and co-founder of GlaceIt in Vancouver, before at Amazon and PayPal. Writes about AI agents and software.",
-  summary: "Over 10 years of scalable cloud systems, for global companies and startups.",
+  summary: "12+ years in the software industry. I build scalable solutions, deliver products and manage teams.",
   place: "Vancouver, Canada",
   /** For search engines: these channels belong to the same person. */
   channels: ["https://www.youtube.com/@thepencilcoach", "https://www.youtube.com/@rashedulhasanrijul5506"],
