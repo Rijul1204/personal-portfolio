@@ -228,6 +228,12 @@ export const story: Step[] = [
     text: "To help grow their business.",
     shape: "bell",
   },
+  {
+    time: "Now",
+    title: "Always learning",
+    text: "And I share it in my blog.",
+    shape: "bulb",
+  },
 ];
 
 export const university = "University Of Dhaka";
