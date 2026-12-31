@@ -9,10 +9,13 @@ interface PictureProps {
   alt: string;
   /** Lets small parts of the picture move. The mask stands beside the picture. */
   moves?: MoveName;
+  /** A word above each half of a picture that compares two things. */
+  left?: string;
+  right?: string;
 }
 
 /** A picture in a post, a little wider than the text. */
-export function Picture({ src, alt, moves }: PictureProps) {
+export function Picture({ src, alt, moves, left, right }: PictureProps) {
   const figure = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -38,6 +41,7 @@ export function Picture({ src, alt, moves }: PictureProps) {
 
   return (
     <figure className="wide" ref={figure}>
+      {left && right && <figcaption className="halves"><span>{left}</span><b>{right}</b></figcaption>}
       <Image src={src} alt={alt} width={1600} height={900} sizes="(max-width: 940px) 100vw, 900px" />
       {moves && <canvas aria-hidden="true" />}
     </figure>

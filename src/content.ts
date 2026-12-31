@@ -15,7 +15,9 @@ export const site = {
   url: "https://www.rashedulhasanrijul.com",
   name: "Rashedul Hasan Rijul",
   role: "Senior Software Engineer & Startup Founder",
-  headline: "Jack of all trades, master of one: getting things done.",
+  headline: "Jack of all trades, master of one:",
+  /** Stands on a label of glass after the headline. */
+  mastery: "Getting things done",
   /** For Google and for shared links. */
   description:
     "Senior Software Engineer at Samsung and co-founder of GlaceIt in Vancouver, before at Amazon and PayPal. Writes about AI agents and software.",
