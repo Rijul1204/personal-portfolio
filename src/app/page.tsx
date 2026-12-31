@@ -55,10 +55,15 @@ export default function Home() {
             {story.map((step) => (
               <li key={step.title} className={step.golden ? "golden" : undefined} data-shape={step.shape} data-spin={TURNING.includes(step.shape) ? "turn" : "swing"}>
                 <span className="time">{step.time}</span>
-                <div className="picture"><LightPicture name={step.picture ?? step.shape} /></div>
+                <div className="picture"><LightPicture name={step.picture ?? step.shape} golden={step.golden} /></div>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
+                  {step.facts && (
+                    <ul>
+                      {step.facts.map((fact) => <li key={fact.title}><b>{fact.title}</b>{fact.text}</li>)}
+                    </ul>
+                  )}
                 </div>
                 {step.work && (
                   <details>

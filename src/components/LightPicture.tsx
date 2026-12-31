@@ -9,7 +9,7 @@ export type PictureName = DrawingName | ShapeName;
 const GOLDEN: PictureName[] = ["firstCup", "starCup", "medal", "laurel", "trophy"];
 
 /** A small still picture made of points of light. */
-export function LightPicture({ name }: { name: PictureName }) {
+export function LightPicture({ name, golden = GOLDEN.includes(name) }: { name: PictureName; golden?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function LightPicture({ name }: { name: PictureName }) {
     const draw = () => {
       if (!canvas.clientWidth || canvas.clientWidth === width) return;
       width = canvas.clientWidth;
-      paint(canvas, name);
+      paint(canvas, name, golden);
     };
     // Paint only near the screen. A hidden picture costs nothing.
     let close = false;
@@ -33,12 +33,12 @@ export function LightPicture({ name }: { name: PictureName }) {
       seen.disconnect();
       size.disconnect();
     };
-  }, [name]);
+  }, [name, golden]);
 
   return <canvas ref={ref} aria-hidden="true" />;
 }
 
-function paint(canvas: HTMLCanvasElement, name: PictureName) {
+function paint(canvas: HTMLCanvasElement, name: PictureName, golden: boolean) {
   const { clientWidth: w, clientHeight: h } = canvas;
   const density = Math.min(2, devicePixelRatio);
   canvas.width = w * density;
@@ -47,7 +47,6 @@ function paint(canvas: HTMLCanvasElement, name: PictureName) {
   ctx.scale(density, density);
   ctx.globalCompositeOperation = "lighter";
   const next = name in drawings ? flat(name as DrawingName, w, h) : solid(name as ShapeName, w, h);
-  const golden = GOLDEN.includes(name);
   const count = Math.min(9000, 1500 + w * h * (golden ? 0.09 : 0.045));
   for (let i = 0; i < count; i++) {
     const [x, y] = next();

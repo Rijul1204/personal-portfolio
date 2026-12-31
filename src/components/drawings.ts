@@ -41,6 +41,49 @@ const firstCup: Draw = (c) => {
   c.fillText("1", 100, 73);
 };
 
+/** Two first places. */
+const twoCups: Draw = (c) => {
+  for (const x of [-6, 82]) {
+    c.save();
+    c.translate(x, 18);
+    c.scale(0.76, 0.76);
+    firstCup(c);
+    c.restore();
+  }
+};
+
+/** An airplane that climbs, with its way behind it. */
+const plane: Draw = (c) => {
+  c.lineWidth = 3.5;
+  c.setLineDash([9, 9]);
+  c.beginPath();
+  c.moveTo(14, 128);
+  c.quadraticCurveTo(52, 124, 78, 96);
+  c.stroke();
+  c.translate(118, 62);
+  c.rotate(PI / 4);
+  c.scale(5, 5);
+  c.translate(-11.5, -12);
+  c.fill(new Path2D("M21 16v-2l-8-5V3.5C13 2.7 12.3 2 11.5 2S10 2.7 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"));
+};
+
+/** Two letters P, one behind the other: it reminds of PayPal. */
+const doubleP: Draw = (c) => {
+  const letter = new Path2D("M0 100L17 0H56C84 0 94 20 87 42C80 64 60 69 40 69H29L23 100Z");
+  c.translate(66, 14);
+  c.save();
+  c.translate(16, 21);
+  c.fill(letter);
+  c.restore();
+  c.save();
+  c.globalCompositeOperation = "destination-out";
+  c.lineWidth = 9;
+  c.fill(letter);
+  c.stroke(letter);
+  c.restore();
+  c.fill(letter);
+};
+
 const starCup: Draw = (c) => {
   cup(c);
   c.globalCompositeOperation = "destination-out";
@@ -125,5 +168,5 @@ const paper: Draw = (c) => {
   for (let i = 0; i < 8; i++) c.fillRect(70, 48 + i * 10, i % 4 === 3 ? 36 : 60, 3.5);
 };
 
-export const drawings = { firstCup, starCup, medal, laurel, graph, ranks, code, paper };
+export const drawings = { firstCup, twoCups, plane, doubleP, starCup, medal, laurel, graph, ranks, code, paper };
 export type DrawingName = keyof typeof drawings;
