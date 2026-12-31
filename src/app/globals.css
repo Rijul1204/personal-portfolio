@@ -3,6 +3,8 @@
   margin: 0;
 }
 :root {
+  /* Marks the place where the reader is. */
+  --bright-glass: linear-gradient(180deg, #ffffff57, #ffffff24 55%, #ffffff3d);
   --edge: #042a52;
   --glow: #0b86b8;
   --glow-x: 72%;
@@ -161,14 +163,6 @@ li b {
   color: #fff;
   font-size: 16px;
 }
-dt {
-  font-weight: 700;
-  margin-top: 18px;
-}
-dd {
-  margin: 2px 0 0;
-  color: #dff6fa;
-}
 .buttons {
   display: flex;
   flex-wrap: wrap;
@@ -230,10 +224,9 @@ summary:focus-visible {
   background: #ffffff1a;
 }
 .top nav a[aria-current] {
-  color: #fff3cf;
-  background: radial-gradient(80% 120% at 50% 100%, #ffc95c66, #ffc95c14 70%);
-  box-shadow: 0 0 18px #ffc24a55, inset 0 0 0 1px #ffe2a055;
-  text-shadow: 0 0 12px #ffcf6acc;
+  color: #fff;
+  background: var(--bright-glass);
+  box-shadow: inset 0 0 0 1px #ffffff8c, inset 0 1px 0 #ffffffb3, 0 4px 14px #00142e4d;
 }
 .top svg {
   width: 20px;
@@ -261,7 +254,7 @@ summary:focus-visible {
   padding: 1.2px;
   border-radius: inherit;
   background: linear-gradient(
-    calc(115deg + var(--tilt, 0deg)), #fff, #ffffff30 22%, #ffe2a0b0 44%, #ffffff18 60%, #ffffffa6
+    calc(115deg + var(--tilt, 0deg)), #fff, #ffffff30 22%, #c4f3ffb0 44%, #ffffff18 60%, #ffffffa6
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1144,9 +1137,6 @@ text.agency {
   .side li a:hover {
     background: #ffffff1a;
   }
-  .side nav [aria-current] {
-    color: #fff3cf;
-  }
   .side h2 {
     margin-top: 34px;
     font-size: 20px;
@@ -1169,9 +1159,9 @@ text.agency {
     font: 500 16px/1.35 var(--font-text);
     color: #eafcff;
   }
-  .side li [aria-current] {
-    background: radial-gradient(80% 120% at 50% 100%, #ffc95c4d, #ffc95c14 70%);
-    box-shadow: inset 0 0 0 1px #ffe2a055;
+  .side :is(nav, li) [aria-current] {
+    background: var(--bright-glass);
+    box-shadow: inset 0 0 0 1px #ffffff66;
   }
   .side .tab {
     position: absolute;
@@ -1255,7 +1245,9 @@ text.agency {
   border-radius: 50%;
   transition: box-shadow 0.3s;
 }
-.contacts svg {
+.icon {
+  display: block;
+  flex: none;
   width: 32px;
   height: 32px;
   filter: drop-shadow(0 3px 8px #00142e99);
@@ -1360,5 +1352,37 @@ text.agency {
   .slider:focus-visible {
     outline: 2px solid #c23f0b;
     border-radius: 6px;
+  }
+}
+/* The skills: one panel of glass. */
+.skills {
+  display: block;
+  margin-top: 26px;
+  padding: 4px 18px;
+  border-radius: 12px;
+}
+.skills li {
+  display: flex;
+  gap: 16px;
+  padding: 15px 0;
+}
+.skills li + li {
+  border-top: 1px solid #ffffff24;
+}
+.skills h3 {
+  margin: 0;
+  font: 600 19px/1.22 var(--font-display);
+  letter-spacing: -0.045em;
+  color: #ffe9b0;
+}
+.skills p {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #d8fbff;
+}
+@media (min-width: 901px) {
+  section > div:has(> .skills) {
+    width: min(660px, 52vw);
   }
 }
