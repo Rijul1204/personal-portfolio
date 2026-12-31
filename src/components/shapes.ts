@@ -413,6 +413,7 @@ function drawn(name: DrawingName): Sampler {
 }
 const plane = () => drawn("plane");
 const doubleP = () => drawn("doubleP");
+const baby = () => drawn("baby");
 
 /** Words made of points. `font` is the font family of the page. */
 export function words(rows: string[], width: number, font: string): Sampler {
@@ -441,6 +442,6 @@ export function words(rows: string[], width: number, font: string): Sampler {
 
 export const shapes = {
   globe, crystal, sync, bagel, boxes, fingerprint, bars, bowl, book, trophy, stars, heart, bell, voice, board, pencil,
-  page, bulb, note, plane, doubleP,
+  page, bulb, note, plane, doubleP, baby,
 };
 export type ShapeName = keyof typeof shapes;

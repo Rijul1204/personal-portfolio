@@ -158,6 +158,13 @@ export const story: Step[] = [
     ],
   },
   {
+    time: "2022",
+    title: "Had a baby",
+    text: "Our family grew.",
+    shape: "baby",
+    golden: true,
+  },
+  {
     time: "Jan 2024",
     title: "Joined Bagel",
     text: "Founding Software Engineer / Engineering Lead at Schrodinger Journey Labs.",
