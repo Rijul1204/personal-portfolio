@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { picture } from "@/components/Article";
 import { ContactLinks } from "@/components/ContactLinks";
+import { GlassIcon, GlassLight } from "@/components/GlassIcon";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { LightPicture } from "@/components/LightPicture";
@@ -42,6 +43,7 @@ export default function Home() {
       <Points />
       <Snow />
       <Header />
+      <GlassLight />
       <main>
         <Chapter shape="name" spin="still" id="home">
           <h1 className="hidden">{site.name}</h1>
@@ -80,11 +82,14 @@ export default function Home() {
         </Chapter>
         <Chapter shape="stars">
           <h2>Skills</h2>
-          <dl>
-            {skills.map((s) => (
-              <div key={s.title}><dt>{s.title}</dt><dd>{s.text}</dd></div>
+          <ul className="skills glass">
+            {skills.map(({ icon, title, text }) => (
+              <li key={title}>
+                <GlassIcon name={icon} />
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Chapter>
         <Chapter shape="trophy" spin="turn" id="awards">
           <h2>Two times champion</h2>

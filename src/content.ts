@@ -1,5 +1,5 @@
 import type { PictureName } from "./components/LightPicture";
-import type { IconName } from "./components/ContactLinks";
+import type { IconName } from "./components/GlassIcon";
 import type { ShapeName } from "./components/shapes";
 
 /** All text of the site. Change a text here, and the page changes. */
@@ -23,7 +23,7 @@ export const site = {
   place: "Vancouver, Canada",
   /** For search engines: these channels belong to the same person. */
   channels: ["https://www.youtube.com/@thepencilcoach", "https://www.youtube.com/@rashedulhasanrijul5506"],
-  /** Each one is a row below "Get in touch". A new icon goes into ContactLinks.tsx. */
+  /** Each one is a row below "Get in touch". A new icon goes into GlassIcon.tsx. */
   links: [
     { label: "Email", text: "Write to me", icon: "email", href: "mailto:rashedulhasanrijul@gmail.com" },
     { label: "LinkedIn", text: "My work and my contacts", icon: "linkedin", href: "https://www.linkedin.com/in/rashedul-hasan-rijul-4335a170/" },
@@ -305,23 +305,17 @@ export const awards: Award[] = [
   },
 ];
 
-export const skills: Item[] = [
+/** The strong word first, then what Rijul really worked with. */
+export const skills: (Item & { icon: IconName })[] = [
+  { icon: "ai", title: "AI-native engineer", text: "AI agents, agentic frameworks, Vertex AI, vector stores" },
+  { icon: "code", title: "Language-agnostic", text: "Java, Python, TypeScript, JavaScript, SQL, NoSQL" },
   {
-    title: "Programming Languages",
-    text: "Java, Python, JavaScript (React), TypeScript, SQL, NoSQL"
+    icon: "layers",
+    title: "Framework- and cloud‑agnostic",
+    text: "Spring Boot, Next.js, React, FastAPI, AWS, AWS CDK, GCP, Docker, Kubernetes, Terraform",
   },
-  {
-    title: "Frameworks & Technologies",
-    text: "Spring, Docker, Kubernetes, AWS, Google Cloud, Vertex AI, AWS CDK, Terraform, FastAPI"
-  },
-  {
-    title: "Software Development Practices",
-    text: "Scaling, Software Design and Architecting, RESTful APIs, Microservices, Refactoring"
-  },
-  {
-    title: "Leadership & Team Management",
-    text: "Leadership of development teams, mentoring junior developers"
-  }
+  { icon: "rocket", title: "Delivering products", text: "Software design, scaling, microservices, RESTful APIs, refactoring" },
+  { icon: "people", title: "Managing people", text: "Leading development teams, mentoring, technical interviews" },
 ];
 
 export interface Initiative {
