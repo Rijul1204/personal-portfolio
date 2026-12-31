@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { picture } from "@/components/Article";
+import { ContactLinks } from "@/components/ContactLinks";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { LightPicture } from "@/components/LightPicture";
@@ -144,9 +145,7 @@ export default function Home() {
         )}
         <Chapter shape="hello" spin="still" id="contact">
           <h2>Get in touch</h2>
-          <p className="buttons">
-            {site.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-          </p>
+          <ContactLinks links={site.links} />
         </Chapter>
       </main>
     </>
