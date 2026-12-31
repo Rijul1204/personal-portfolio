@@ -29,6 +29,7 @@ export const site = {
   links: [
     { label: "Email", text: "Write to me", icon: "email", href: "mailto:rashedulhasanrijul@gmail.com" },
     { label: "LinkedIn", text: "My work and my contacts", icon: "linkedin", href: "https://www.linkedin.com/in/rashedul-hasan-rijul-4335a170/" },
+    { label: "X", text: "Short thoughts", icon: "x", href: "https://x.com/rijul1204" },
     { label: "GitHub", text: "My code", icon: "github", href: "https://github.com/Rijul1204/" },
   ] satisfies ContactLink[],
 };

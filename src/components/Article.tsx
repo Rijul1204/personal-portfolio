@@ -35,7 +35,7 @@ export async function articleMetadata(kind: PostKind, { params }: SlugParams): P
     description: post.summary,
     alternates: { canonical: url },
     openGraph: { type: "article", title: post.title, description: post.summary, url, images, publishedTime: post.date, modifiedTime: post.updated, authors: [site.url], section: post.category, tags: post.tags },
-    twitter: { card: "summary_large_image", title: post.title, description: post.summary, images },
+    twitter: { card: "summary_large_image", creator: "@rijul1204", title: post.title, description: post.summary, images },
   };
 }
 
