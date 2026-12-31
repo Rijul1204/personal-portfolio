@@ -121,6 +121,28 @@ const baby: Draw = (c) => {
   c.fill();
 };
 
+/** A small "a" above a smile that is an arrow: it reminds of Amazon. */
+const smile: Draw = (c) => {
+  c.font = "bold 124px Arial, Helvetica, sans-serif";
+  c.textAlign = "center";
+  c.fillText("a", 98, 92);
+  // The smile: thin at the left end, thick in the middle.
+  c.beginPath();
+  c.moveTo(44, 101);
+  c.quadraticCurveTo(96, 134, 143, 109);
+  c.lineTo(147, 116);
+  c.quadraticCurveTo(94, 148, 41, 106);
+  c.closePath();
+  c.fill();
+  c.lineCap = c.lineJoin = "round";
+  c.lineWidth = 6;
+  c.beginPath();
+  c.moveTo(133, 101);
+  c.quadraticCurveTo(147, 97, 156, 101);
+  c.quadraticCurveTo(156, 112, 148, 124);
+  c.stroke();
+};
+
 const starCup: Draw = (c) => {
   cup(c);
   c.globalCompositeOperation = "destination-out";
@@ -205,5 +227,5 @@ const paper: Draw = (c) => {
   for (let i = 0; i < 8; i++) c.fillRect(70, 48 + i * 10, i % 4 === 3 ? 36 : 60, 3.5);
 };
 
-export const drawings = { firstCup, twoCups, plane, doubleP, baby, starCup, medal, laurel, graph, ranks, code, paper };
+export const drawings = { firstCup, twoCups, plane, doubleP, smile, baby, starCup, medal, laurel, graph, ranks, code, paper };
 export type DrawingName = keyof typeof drawings;
