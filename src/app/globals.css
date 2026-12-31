@@ -691,70 +691,90 @@ h3 a {
     flex: 0 0 36px;
   }
 }
-.entry {
-  display: block;
-  min-height: 0;
-  padding: 26px 0;
-  border-bottom: 1px solid #ffffff2b;
+/* The blog: a blue side, and a full page of warm paper with black ink and one orange. */
+html:has(.read) {
+  color-scheme: light;
+  background: #fae6c6;
 }
-.entry h2 {
-  margin-top: 0;
-}
-.entry h2 a {
-  color: #fff;
-  text-decoration: none;
-}
-.entry h2 a:hover {
-  text-decoration: underline;
-}
-/* An essay to read: a sheet of warm paper on the blue ground, black ink and one orange. */
-.paper {
+.read {
   --ink: #231f1c;
   --soft: #6b5a48;
-  --orange: #d9480f;
-  --sheet: min(1000px, 100vw - 20px);
-  width: var(--sheet);
-  margin: 36px 0 0 calc(50% - var(--sheet) / 2);
-  padding: clamp(26px, 6vw, 72px) max(18px, (var(--sheet) - 700px) / 2) clamp(48px, 7vw, 88px);
-  background: #fae6c6;
+  --orange: #c23f0b;
+  position: relative;
   color: var(--ink);
-  border-radius: 5px;
-  box-shadow: 0 30px 90px #00142eb3;
+}
+.read p,
+.read h1,
+.read h2 {
+  color: var(--ink);
+}
+.read a {
+  color: var(--orange);
+}
+.hero {
+  width: min(740px, 100%);
+  margin: auto;
+  padding: 76px 20px 44px;
+}
+.hero h1 {
+  font: 600 clamp(33px, 4.6vw, 56px)/1.1 var(--font-display);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.hero p,
+.all .when {
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--soft);
+}
+.hero a {
+  display: none;
+}
+.paper {
+  padding: 0 max(20px, (100% - 700px) / 2) 30px;
 }
 .paper > p {
   margin-top: 1.25em;
   font: 400 clamp(18px, 1.5vw + 12.5px, 20px)/1.72 var(--font-book), Georgia, serif;
   text-wrap: wrap;
-  color: var(--ink);
-}
-/* The flakes fall behind the paper, and the glass is darker, so that the menu stays easy to read. */
-body:has(.paper) .snow {
-  z-index: 1;
-}
-body:has(.paper) .glass {
-  background: linear-gradient(180deg, #ffffff26, #ffffff08 45%, #ffffff14), #04305ce0;
-}
-.article .quiet time ~ span {
-  white-space: nowrap;
 }
 .paper > p:first-child {
   margin-top: 0;
 }
-.article .paper h2 {
+.paper h2 {
   margin-top: 2.1em;
   font-size: clamp(24px, 3vw, 30px);
   font-weight: 600;
-  color: var(--ink);
+}
+/* One key sentence in each part, as if marked by hand. */
+.paper mark {
+  margin: 0 -0.18em;
+  padding: 0.05em 0.18em;
+  color: inherit;
+  background: linear-gradient(100deg, #ff9d5c00 0.6%, #ffa562 2.4%, #ffb67d8c 6%, #ffb67d99 93%, #ffa562 97.4%, #ff9d5c00 99.4%)
+    no-repeat 0 62% / 100% 82%;
+  border-radius: 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .paper figure {
   margin: 44px 0 0;
 }
 .paper .wide {
-  margin-inline: calc(50% - min(450px, 50vw - 24px));
+  position: relative;
+  margin-inline: calc(50% - min(450px, 50vw - 20px));
 }
-.paper .wide img {
-  margin: 0;
-  border-radius: 0;
+.wide img,
+.wide canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wide canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
 }
 .paper h2 + figure {
   margin-top: 30px;
@@ -901,4 +921,304 @@ text.agency {
   font-size: 15.5px;
   font-weight: 500;
   color: #6b5a48;
+}
+/* Like and comments. */
+.talk {
+  display: block;
+  width: min(740px, 100%);
+  min-height: 200px;
+  margin: auto;
+  padding: 26px 20px 110px;
+}
+.talk h2 {
+  margin-top: 44px;
+  font-size: 26px;
+  font-weight: 600;
+}
+.talk p {
+  color: var(--soft);
+}
+.talk button {
+  padding: 12px 24px;
+  font: 600 17px var(--font-text);
+  color: #fff7e8;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.talk button:disabled {
+  opacity: 0.6;
+}
+.talk .like {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  color: var(--ink);
+  background: none;
+}
+.like svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: scale 0.25s;
+}
+.like b {
+  font-family: var(--font-display);
+}
+.talk .like[aria-pressed="true"] {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.like[aria-pressed="true"] svg {
+  fill: currentColor;
+  scale: 1.15;
+}
+.talk li,
+.moderate li {
+  padding: 18px 0;
+  font-size: 17px;
+  color: var(--ink);
+  border-bottom: 1px solid #231f1c33;
+}
+.talk li b,
+.moderate li b {
+  display: inline;
+  color: var(--ink);
+}
+.talk time,
+.moderate span {
+  margin-left: 8px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.talk li p,
+.moderate li p {
+  margin-top: 6px;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.talk form {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+.talk label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.talk :is(input, textarea) {
+  width: 100%;
+  padding: 11px 13px;
+  font: 400 17px/1.5 var(--font-text);
+  color: var(--ink);
+  background: #fff7e8;
+  border: 1.5px solid #231f1c80;
+  border-radius: 5px;
+  resize: vertical;
+}
+.talk input {
+  max-width: 320px;
+}
+.talk form button {
+  justify-self: start;
+}
+.talk .trap {
+  position: absolute;
+  left: -9999px;
+}
+.read :focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.moderate {
+  width: min(740px, 100%);
+  margin: auto;
+  padding: 60px 20px;
+}
+.moderate button {
+  margin: 12px 12px 0 0;
+  padding: 10px 18px;
+  font: 600 16px var(--font-text);
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  cursor: pointer;
+}
+/* The list of all posts. */
+.all {
+  width: min(740px, 100%);
+  margin: auto;
+  padding: 0 20px 100px;
+  gap: 48px;
+}
+.all img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.all h2 {
+  margin-top: 16px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+}
+.all a {
+  text-decoration: none;
+}
+.all a:hover h2 {
+  color: var(--orange);
+}
+.all .when {
+  margin-top: 6px;
+}
+.all p {
+  font-size: 18px;
+}
+/* The blue side on a laptop. */
+.side {
+  display: none;
+}
+@media (min-width: 901px) {
+  body:has(.side) .top {
+    display: none;
+  }
+  .side {
+    display: block;
+    position: fixed;
+    z-index: 3;
+    inset: 0 auto 0 0;
+    width: 300px;
+    color: #eafcff;
+    background: radial-gradient(420px 420px at 85% 22%, #0b86b8, transparent 75%), #042a52;
+    transition: translate 0.4s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .side[data-shut]:not(:hover, :focus-within) {
+    translate: -288px;
+  }
+  .side[data-shut]:not(:hover, :focus-within) > div {
+    visibility: hidden;
+  }
+  .side .snow {
+    position: absolute;
+    z-index: 0;
+  }
+  .side > div {
+    position: relative;
+    height: 100%;
+    padding: 38px 26px 30px;
+    overflow: auto;
+  }
+  .side a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .side .name {
+    display: block;
+    max-width: 190px;
+    font: 600 23px/1.18 var(--font-display);
+    letter-spacing: -0.045em;
+    color: #fff;
+  }
+  .side nav {
+    display: grid;
+    margin-top: 26px;
+    padding: 7px;
+    background: linear-gradient(180deg, #ffffff24, #ffffff08 45%, #ffffff12), #04305c80;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px #ffffff40, 0 10px 30px #00142e59;
+  }
+  .side nav a {
+    padding: 8px 14px;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 6px;
+  }
+  .side nav a:hover,
+  .side li a:hover {
+    background: #ffffff1a;
+  }
+  .side nav [aria-current] {
+    color: #fff3cf;
+  }
+  .side h2 {
+    margin-top: 34px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffe9b0;
+  }
+  .side ul {
+    margin-top: 10px;
+    gap: 4px;
+  }
+  .side li a {
+    display: block;
+    margin: 0 -13px;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: #9df7e2;
+    border-radius: 6px;
+  }
+  .side li b {
+    font: 500 16px/1.35 var(--font-text);
+    color: #eafcff;
+  }
+  .side li [aria-current] {
+    background: radial-gradient(80% 120% at 50% 100%, #ffc95c4d, #ffc95c14 70%);
+    box-shadow: inset 0 0 0 1px #ffe2a055;
+  }
+  .side .tab {
+    position: absolute;
+    top: 26px;
+    left: 100%;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: #042a52;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+  .side:not([data-shut]) .tab,
+  .side:hover .tab {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tab i {
+    width: 18px;
+    height: 2px;
+    background: #ffe9b0;
+  }
+}
+/* On a phone the blue is only at the top, behind the title. */
+@media (max-width: 900px) {
+  .read .hero {
+    width: auto;
+    margin-bottom: 34px;
+    padding: 104px 20px 34px;
+    background: radial-gradient(120vw 300px at 72% 40%, #0b86b8, transparent 80%), #042a52;
+  }
+  .read .hero h1 {
+    color: #fff;
+  }
+  .read .hero :is(p, a) {
+    color: #9df7e2;
+  }
+  .hero a {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  body:has(.read) .glass {
+    background: linear-gradient(180deg, #ffffff26, #ffffff08 45%, #ffffff14), #04305ce6;
+  }
 }

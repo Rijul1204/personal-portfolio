@@ -9,6 +9,7 @@ import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
 import { postParts } from "./PostParts";
 import { Snow } from "./Snow";
+import { Talk } from "./Talk";
 
 export type SlugParams = { params: Promise<{ slug: string }> };
 
@@ -38,41 +39,60 @@ export async function articleMetadata(kind: PostKind, { params }: SlugParams): P
   };
 }
 
-/** One blog post or one project on its own page. */
-export async function Article({ kind, params }: SlugParams & { kind: PostKind }) {
-  const post = find(kind, (await params).slug);
+/** The facts of a post or a project for search engines. */
+function Facts({ kind, post }: { kind: PostKind; post: Post }) {
+  return (
+    <JsonLd
+      data={{
+        "@type": kind === "blog" ? "BlogPosting" : "Article",
+        headline: post.title,
+        description: post.summary,
+        image: `${site.url}${picture(kind, post)}`,
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        author,
+        articleSection: post.category,
+        keywords: post.tags,
+        mainEntityOfPage: `${site.url}${WHERE[kind].path}/${post.slug}`,
+      }}
+    />
+  );
+}
+
+/** One blog post: paper, pictures, like and comments. */
+export async function BlogPost({ params }: SlugParams) {
+  const post = find("blog", (await params).slug);
   if (!post) notFound();
-  const url = `${site.url}${WHERE[kind].path}/${post.slug}`;
+  return (
+    <main className="read">
+      <Facts kind="blog" post={post} />
+      <header className="hero">
+        <a href={WHERE.blog.back}>{WHERE.blog.label}</a>
+        <h1>{post.title}</h1>
+        <p><time dateTime={post.date}>{longDate(post.date)}</time>, <span>{readingTime(post.body)} min read</span></p>
+      </header>
+      <article className="paper"><MDXRemote source={post.body} components={postParts} /></article>
+      <Talk slug={post.slug} />
+    </main>
+  );
+}
+
+/** One project on its own page. */
+export async function ProjectPage({ params }: SlugParams) {
+  const post = find("projects", (await params).slug);
+  if (!post) notFound();
   return (
     <>
-      <JsonLd
-        data={{
-          "@type": kind === "blog" ? "BlogPosting" : "Article",
-          headline: post.title,
-          description: post.summary,
-          image: `${site.url}${picture(kind, post)}`,
-          datePublished: post.date,
-          dateModified: post.updated ?? post.date,
-          author,
-          articleSection: post.category,
-          keywords: post.tags,
-          mainEntityOfPage: url,
-        }}
-      />
+      <Facts kind="projects" post={post} />
       <div className="ground" />
       <Snow />
-      <Header page={kind === "blog" ? "blog" : "initiatives"} />
+      <Header page="initiatives" />
       <main className="article">
-        <a href={WHERE[kind].back}>{WHERE[kind].label}</a>
+        <a href={WHERE.projects.back}>{WHERE.projects.label}</a>
         <h1>{post.title}</h1>
-        <p className="quiet">
-          <a href="/" rel="author">{site.name}</a>, <time dateTime={post.date}>{longDate(post.date)}</time>
-          {kind === "blog" && <>, <span>{readingTime(post.body)} min read</span></>}
-        </p>
+        <p className="quiet"><a href="/" rel="author">{site.name}</a>, <time dateTime={post.date}>{longDate(post.date)}</time></p>
         {post.image && <Image src={post.image} alt="" width={1200} height={675} priority />}
-        <article className={post.paper ? "paper" : undefined}>
-          <MDXRemote source={post.body} components={postParts} />
-        </article>
+        <article><MDXRemote source={post.body} /></article>
         {post.link && <p className="buttons"><a href={post.link}>Visit the site</a></p>}
       </main>
     </>

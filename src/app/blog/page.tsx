@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/Header";
+import Image from "next/image";
+import { picture } from "@/components/Article";
 import { JsonLd } from "@/components/JsonLd";
-import { Snow } from "@/components/Snow";
 import { site } from "@/content";
 import { author } from "@/person";
-import { longDate, readPosts } from "@/posts";
+import { longDate, readingTime, readPosts } from "@/posts";
 
 const title = "Blog";
-const description = `What ${site.name} learns about software, AI agents and startups, one short text at a time.`;
+const description = "Software, AI agents and startups, one text at a time.";
 
 export const metadata: Metadata = {
   title,
-  description,
+  description: `${description} By ${site.name}.`,
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { title, description, url: "/blog", images: ["/images/og/site.jpg"] },
 };
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   const posts = readPosts("blog");
   return (
-    <>
+    <main className="read">
       <JsonLd
         data={{
           "@type": "Blog",
@@ -31,20 +31,22 @@ export default function BlogPage() {
           blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${site.url}/blog/${p.slug}`, datePublished: p.date })),
         }}
       />
-      <div className="ground" />
-      <Snow />
-      <Header page="blog" />
-      <main className="article">
+      <header className="hero">
         <h1>{title}</h1>
         <p>{description}</p>
+      </header>
+      <ul className="all">
         {posts.map((post) => (
-          <section key={post.slug} className="entry">
-            <h2><a href={`/blog/${post.slug}`}>{post.title}</a></h2>
-            <p className="quiet"><time dateTime={post.date}>{longDate(post.date)}</time></p>
+          <li key={post.slug}>
+            <a href={`/blog/${post.slug}`}>
+              <Image src={picture("blog", post)} alt="" width={1200} height={675} sizes="(max-width: 700px) 100vw, 700px" />
+              <h2>{post.title}</h2>
+            </a>
+            <p className="when">{longDate(post.date)}, {readingTime(post.body)} min read</p>
             <p>{post.summary}</p>
-          </section>
+          </li>
         ))}
-      </main>
-    </>
+      </ul>
+    </main>
   );
 }

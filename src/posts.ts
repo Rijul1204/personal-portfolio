@@ -14,8 +14,6 @@ export interface Post {
   share?: string;
   category?: string;
   tags?: string[];
-  /** The text lies on warm paper, for pictures in ink. */
-  paper?: boolean;
   link?: string;
   body: string;
 }
@@ -46,7 +44,6 @@ export function readPosts(kind: PostKind): Post[] {
         share: data.share,
         category: data.category,
         tags: data.tags,
-        paper: data.paper,
         link: data.link,
         body: content,
       };

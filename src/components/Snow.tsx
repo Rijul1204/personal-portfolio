@@ -15,7 +15,7 @@ interface Flake {
 }
 
 /** A few quiet flakes of golden light. Some land on an element with `data-snow` and glow there for a moment. */
-export function Snow() {
+export function Snow({ flakes: count }: { flakes?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -24,15 +24,15 @@ export function Snow() {
     const ctx = canvas.getContext("2d")!;
     const gold = glow("#ffe6a3", "#ffc24a40");
     const ice = glow("#e9fdff", "#9feaff30");
-    const flakes: Flake[] = Array.from({ length: innerWidth <= 900 ? 30 : 60 }, () => ({
+    const flakes: Flake[] = Array.from({ length: count ?? (innerWidth <= 900 ? 30 : 60) }, () => ({
       x: Math.random(), y: Math.random(), near: 0.35 + Math.random() * 0.65,
       phase: Math.random() * 7, golden: Math.random() < 0.8, rest: 0,
     }));
     let scale = 1;
     const resize = () => {
       scale = Math.min(2, devicePixelRatio);
-      canvas.width = innerWidth * scale;
-      canvas.height = innerHeight * scale;
+      canvas.width = canvas.clientWidth * scale;
+      canvas.height = canvas.clientHeight * scale;
     };
     resize();
 
@@ -42,7 +42,8 @@ export function Snow() {
       id = requestAnimationFrame(draw);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const [w, h] = [innerWidth, innerHeight];
+      const [w, h] = [canvas.clientWidth, canvas.clientHeight];
+      if (w === 0) return;
       const glasses = [...document.querySelectorAll<HTMLElement>("[data-snow]")];
       const ledges = glasses.map((glass) => glass.getBoundingClientRect());
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -84,7 +85,7 @@ export function Snow() {
       cancelAnimationFrame(id);
       removeEventListener("resize", resize);
     };
-  }, []);
+  }, [count]);
 
   return <canvas ref={ref} className="snow" aria-hidden="true" />;
 }
