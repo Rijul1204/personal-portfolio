@@ -143,6 +143,21 @@ const smile: Draw = (c) => {
   c.stroke();
 };
 
+/** A tilted oval with the name in it: it reminds of Samsung. */
+const oval: Draw = (c) => {
+  c.translate(100, 75);
+  c.rotate(-0.16);
+  c.beginPath();
+  c.ellipse(0, 0, 91, 40, 0, 0, 2 * PI);
+  c.fill();
+  c.rotate(0.16);
+  c.globalCompositeOperation = "destination-out";
+  c.font = "bold 33px Arial, Helvetica, sans-serif";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.fillText("SAMSUNG", 0, 2, 152);
+};
+
 const starCup: Draw = (c) => {
   cup(c);
   c.globalCompositeOperation = "destination-out";
@@ -227,5 +242,5 @@ const paper: Draw = (c) => {
   for (let i = 0; i < 8; i++) c.fillRect(70, 48 + i * 10, i % 4 === 3 ? 36 : 60, 3.5);
 };
 
-export const drawings = { firstCup, twoCups, plane, doubleP, smile, baby, starCup, medal, laurel, graph, ranks, code, paper };
+export const drawings = { firstCup, twoCups, plane, doubleP, smile, oval, baby, starCup, medal, laurel, graph, ranks, code, paper };
 export type DrawingName = keyof typeof drawings;

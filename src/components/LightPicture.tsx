@@ -47,13 +47,15 @@ function paint(canvas: HTMLCanvasElement, name: PictureName, golden: boolean) {
   ctx.scale(density, density);
   ctx.globalCompositeOperation = "lighter";
   const next = name in drawings ? flat(name as DrawingName, w, h) : solid(name as ShapeName, w, h);
-  const count = Math.min(9000, 1500 + w * h * (golden ? 0.09 : 0.045));
+  // Letters need more points, and smaller ones.
+  const [many, size] = name === "oval" ? [2.6, 0.62] : [1, 1];
+  const count = Math.min(9000, 1500 + w * h * (golden ? 0.09 : 0.045)) * many;
   for (let i = 0; i < count; i++) {
     const [x, y] = next();
     const light = 0.35 + Math.random() * 0.65;
     ctx.fillStyle = golden && Math.random() < 0.75 ? `rgba(255,222,150,${light})` : `rgba(150,236,255,${light})`;
     ctx.beginPath();
-    ctx.arc(x, y, 0.4 + Math.random() * 0.7, 0, 7);
+    ctx.arc(x, y, (0.4 + Math.random() * 0.7) * size, 0, 7);
     ctx.fill();
   }
 }
