@@ -1222,3 +1222,18 @@ text.agency {
     background: linear-gradient(180deg, #ffffff26, #ffffff08 45%, #ffffff14), #04305ce6;
   }
 }
+.story ul {
+  margin-top: 14px;
+}
+.story ul li {
+  display: block;
+  padding: 0 0 0 14px;
+  color: #9df7e2;
+  border-left: 2px solid #ffc95c;
+}
+.story ul li::before {
+  display: none;
+}
+.story ul b {
+  font-size: 17px;
+}

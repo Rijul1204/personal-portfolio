@@ -37,6 +37,8 @@ export interface Step {
   golden?: boolean;
   /** The small picture on a phone, when it is not the shape. */
   picture?: PictureName;
+  /** Short facts below the text. */
+  facts?: Item[];
   /** What was done there. It opens with a tap. */
   work?: Item[];
 }
@@ -45,16 +47,28 @@ export const story: Step[] = [
   {
     time: "2014",
     title: "Graduated from the University of Dhaka",
-    text: "Bachelor of Science in Computer Science (GPA: 3.60/4.00).",
+    text: "Bachelor of Science in Computer Science.",
     shape: "book",
   },
   {
     time: "2014",
-    title: "Champion of the whole country",
-    text: "First place in the National IUT ICT Fest Programming Contest, and in the Quazi Azher Ali International Programming Contest.",
+    title: "Two times champion of the country",
+    text: "First place in two programming contests in one year.",
+    facts: [
+      { title: "National IUT ICT Fest Programming Contest", text: "Team DU Avengers" },
+      { title: "Quazi Azher Ali International Programming Contest", text: "Team Avengers" },
+    ],
     shape: "trophy",
     golden: true,
-    picture: "firstCup",
+    picture: "twoCups",
+  },
+  {
+    time: "Dec 2014",
+    title: "Published a research paper",
+    text: "Prioritized Medium Access Control in Cognitive Radio Ad Hoc Networks, in the journal Wireless Personal Communications (Springer).",
+    shape: "page",
+    golden: true,
+    picture: "paper",
   },
   {
     time: "Mar 2015",
@@ -70,7 +84,13 @@ export const story: Step[] = [
   },
   {
     time: "Oct 2015",
-    title: "Joined Works Applications in Singapore",
+    title: "Moved to Singapore",
+    text: "To work at Works Applications.",
+    shape: "plane",
+  },
+  {
+    time: "Oct 2015",
+    title: "Joined Works Applications",
     text: "Software Engineer.",
     shape: "bars",
     work: [
@@ -83,14 +103,14 @@ export const story: Step[] = [
   {
     time: "2016",
     title: "Went to Supercon Tokyo",
-    text: "One of three who represented Works Applications.",
+    text: "One of three who represented Works Applications. We used a genetic algorithm and Floyd-Warshall, written in CUDA, on the TSUBAME 2.5 supercomputer. The very hard problem: the shortest paths between all points of a k‑regular graph.",
     shape: "stars",
   },
   {
     time: "May 2018",
     title: "Joined PayPal",
     text: "Software Engineer.",
-    shape: "fingerprint",
+    shape: "doubleP",
     work: [
       {
         title: "Compliance Optimization",
@@ -102,7 +122,7 @@ export const story: Step[] = [
     time: "2020",
     title: "Moved to Canada",
     text: "A new home in Vancouver.",
-    shape: "globe",
+    shape: "plane",
   },
   {
     time: "Dec 2020",
@@ -167,10 +187,16 @@ export const story: Step[] = [
   {
     time: "2024",
     title: "Won the SRCA Outstanding Contributor Award",
-    text: "The only one from my team at Samsung.",
+    text: "At Samsung, within three months of joining.",
     shape: "trophy",
     golden: true,
     picture: "medal",
+  },
+  {
+    time: "2025",
+    title: "Joined GlaceIt",
+    text: "One of the co-founders.",
+    shape: "crystal",
   },
   {
     time: "2026",
@@ -181,10 +207,10 @@ export const story: Step[] = [
     picture: "laurel",
   },
   {
-    time: "Today",
-    title: "Samsung, and my own company",
-    text: "Senior Software Engineer at Samsung, and co-founder of GlaceIt.",
-    shape: "crystal",
+    time: "2026",
+    title: "Joined RCUBE Innovations",
+    text: "Consultant.",
+    shape: "bell",
   },
 ];
 
@@ -220,7 +246,7 @@ export const awards: Award[] = [
   {
     title: "SRCA Outstanding Contributor Award",
     where: "Samsung, 2024",
-    text: "The only one from my team",
+    text: "Within three months of joining",
     picture: "medal",
     isAward: true,
   },

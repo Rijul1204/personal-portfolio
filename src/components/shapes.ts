@@ -1,3 +1,5 @@
+import { type DrawingName, drawings } from "./drawings";
+
 /** Each shape gives random places for the points of light. It is about 4 units large, around the centre. */
 export type Place = [number, number, number];
 export type Sampler = () => Place;
@@ -391,6 +393,27 @@ function bulb(): Sampler {
   return mix([0.6, round(glass, -1, 2.05)], [0.2, screw], [0.12, wire], [0.08, legs]);
 }
 
+/** A flat drawing as a shape, with a little depth. */
+function drawn(name: DrawingName): Sampler {
+  const [W, H] = [400, 300];
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  ctx.scale(2, 2);
+  ctx.fillStyle = ctx.strokeStyle = "#fff";
+  drawings[name](ctx);
+  const { data } = ctx.getImageData(0, 0, W, H);
+  const inside: number[] = [];
+  for (let i = 0; i < W * H; i++) if (data[i * 4 + 3] > 127) inside.push(i);
+  return () => {
+    const i = pick(inside);
+    return [((i % W) + random() - W / 2) * 0.0155, -(((i / W) | 0) + random() - H / 2) * 0.0155, spread() * 0.16];
+  };
+}
+const plane = () => drawn("plane");
+const doubleP = () => drawn("doubleP");
+
 /** Words made of points. `font` is the font family of the page. */
 export function words(rows: string[], width: number, font: string): Sampler {
   const canvas = document.createElement("canvas");
@@ -418,6 +441,6 @@ export function words(rows: string[], width: number, font: string): Sampler {
 
 export const shapes = {
   globe, crystal, sync, bagel, boxes, fingerprint, bars, bowl, book, trophy, stars, heart, bell, voice, board, pencil,
-  page, bulb, note,
+  page, bulb, note, plane, doubleP,
 };
 export type ShapeName = keyof typeof shapes;
