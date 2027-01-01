@@ -364,7 +364,11 @@ export const initiatives: Initiative[] = [
     tagline: "A YouTube channel",
     text: "Big self-help ideas as simple hand-drawn lessons.",
     shape: "pencil",
-    facts: [{ value: "800+", label: "subscribers" }],
+    facts: [
+      { value: "800+", label: "subscribers" },
+      { value: "5+", label: "videos" },
+      { value: "10+", label: "Shorts" },
+    ],
     links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/@thepencilcoach" }],
   },
   {
