@@ -6,6 +6,7 @@ import { GlassIcon, GlassLight } from "@/components/GlassIcon";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { LightPicture } from "@/components/LightPicture";
+import { MovingRow } from "@/components/MovingRow";
 import { Points } from "@/components/Points";
 import { Snow } from "@/components/Snow";
 import type { ShapeName } from "@/components/shapes";
@@ -94,7 +95,7 @@ export default function Home() {
         <Chapter shape="trophy" spin="turn" id="awards">
           <h2>Two times champion</h2>
           <p>Contests, awards and research.</p>
-          <ul className="cards" tabIndex={0} aria-label="Awards">
+          <MovingRow className="cards" tabIndex={0} aria-label="Awards">
             {awards.map((award) => (
               <li key={award.where}>
                 <div className="picture">
@@ -107,7 +108,7 @@ export default function Home() {
                 {award.text && <p className="quiet">{award.text}</p>}
               </li>
             ))}
-          </ul>
+          </MovingRow>
         </Chapter>
         {initiatives.map(({ title, tagline, text, shape, facts, links }, i) => (
           <Chapter key={title} shape={shape} spin={shape === "voice" ? "turn" : "swing"} id={i === 0 ? "initiatives" : undefined}>
